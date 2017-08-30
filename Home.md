@@ -3,7 +3,7 @@
 For most things I would highly recommend the FHI-aims manual, but this page contains a collection of extra tools for simulating various material properties relevant for photovoltaic materials with the electronic structure software package [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/). Where tools were not developed by me (which is often the case), credit and links to original repos are given.
 
 ## Toolkit
-1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry)
+1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry-files)
 2. [Setting up supercells for defect calculations](Defects-with-Transformer)
 3. [Band alignment](MacroDensity-band-alignment)
-4. [Plotting the DOS and pDOS](Plotting DOS and pDOS)
+4. [Plotting the DOS and pDOS](Plotting-DOS-and-pDOS-of-a-semiconductor)
