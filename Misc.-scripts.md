@@ -51,10 +51,10 @@ energy_tot, dos_tot = np.loadtxt(total_dos_file, skiprows=3, unpack=True)
 xmin=min(energy_tot)
 xmax=max(energy_tot)
 # Or custom limits
-xmin=-9
-xmax=9
-ymin=0
-ymax=12
+#xmin=-9
+#xmax=9
+#ymin=0
+#ymax=12
 
 # Option to shift zero of energy to VBM and mark on the band gap (by default these will be set to zero for no shifting)
 # User inputs to shift zero of energy
