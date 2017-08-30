@@ -1,0 +1,165 @@
+This is a guide for generating geometry files for defect calculations using the supercell method. This guide involves using a python script for a defect supercell generation workflow that makes use of [Transformer](https://github.com/JMSkelton/Transformer) libraries written by J. M. Skelton.
+
+The libraries are used the identify all symmetry-inequivalent point defects of a particular type within a supercell. For example, in Cu2ZnSnS4 (CZTS) there are two crystallographically distinct Cu sites within the primitive unit cell. Therefore, an antisite on a Cu site would have two unique locations where you could replace a Cu ion. 
+
+Currently, this setup may only be used to set up supercells for vacancies and antisites (i.e. just not interstitials currently).
+
+# Getting Started
+To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) and then use the python script described in the next section. For the latest version of Transformer (current date 29.08.17), to see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
+
+Note that you may also get an error message if you don't have an icc compiler, but this isn't necessary for Transformer. Any uses of Cython (C) extensions can fall back on NumPy routines, the former is more important for speed up very large systems and larger numbers of defects than point defects.
+
+# Using the python script workflow
+Below is a python script workflow for generating defect supercells using symmetry. The script makes use of different command line arguments as options for the user, each of which are explained towards the top of the script. There are also some default values set so that you do not have to enter the information every time you run the script. You can change these to suit your needs.
+
+Transformer can be used to generate a supercell from a unit cell, to set the dimensions use the -x, -y, -z flags. The default, however, is set to a 1x1x1 supercell, i.e. not generating a supercell from the input at all. Transformer can also be used to generate defect supercell structures from geometry files in the format of vasp or FHI-aims, this can be set by the flag '-f. The option to check the symmetry has also been add with the '-s' flag. This feature has been included because Transformer recognises inequivalent defects based on the symmetry of the crystal structure, so if you have a relaxed input geometry, it is important that Transformer recognises the correct space group for your structure. However, a default is set so that you do not have to check the symmetry each time you run the script. If you do check it however, the result of your space group check will be in the first line of the terminal output from the script.
+
+An example of running the below python script would be:
+
+`python3 defects_workflow.py -s 82 -i CZTS.in -f aims -x 2 -y 2 -z 2 -a As -b Cu`
+
+This would firstly check that the space group of Cu2ZnSnS4 (CZTS) is recognised by Transformer for the input file specified. It would then generate a 2x2x2 supercell of the input file. It would then generate all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating up a lot of structures!
+
+```python
+# A workflow for setting up supercell geometry files for defect calculations with either vasp or FHI-aims (currently only for vacancies or antisites)
+# Transformer libraries by J. M. Skelton
+# Workflow python script by S. K. Wallace
+
+### User inputs:
+# -i specifies name of geometry file of unit cell, default is geometry.in
+# -f sets format as vasp or FHI-aims, options are vasp or aims, default is aims
+# -s sets expected space group of input unit cell (number) so we can check that spglib recognises the correct symmetry for the input file (if left blank the script doesn't check the symmetry with spglib)
+# -x, y, z sets desired supercell dimensions, if not specified default is set to 1x1x1
+# -v specifies type of vacancy the user wishes to generate, e.g. '-v S' would be sulfur vacancies
+# -a specifies the species to place into the lattice as an antisite
+# -b specifies the species to be replaced in the lattice when forming an antisite defect, e.g. '-a Cu -b Zn' would create Cu-on-Zn antisites
+
+### Outputs:
+# The code will produce a directory containing either your vacancy or antisite defects, in a tar format, with sub directories for structures with different space groups
+# The first tar file (the one containing 'DefectType_001_...' is always the perfect supercell, then each subsequent are all possible defective supercells for each new lower symmetry space group
+# The space group of the supercell is contained in the files in each directory, i.e. 'FormulaOfSupercell_SG_SpaceGroupNumber_...'
+
+# ----------------------------------------------------------------------------------------------------------
+# Imports
+# ----------------------------------------------------------------------------------------------------------
+
+# For command line arguments
+from optparse import OptionParser
+
+# Routines from Transformer
+from Transformer.IO import ReadAIMSGeometryFile;
+from Transformer.IO import ReadPOSCARFile;
+from Transformer.ConvenienceFunctions.BatchIO import ExportResultSet;
+from Transformer.ConvenienceFunctions.Substitutions import AtomicSubstitutions;
+from Transformer.Constants import AtomicNumberToSymbol;
+
+# ----------------------------------------------------------------------------------------------------------
+# Read in and store user command line options
+# ----------------------------------------------------------------------------------------------------------
+
+parser = OptionParser()
+parser.add_option("-i",
+                  action="store", type="string", dest="input_file", default="geometry.in",
+                  help="The filename for the unit cell geometry file. Default is geometry.in.")
+parser.add_option("-f",
+                  action="store", type="string", dest="format", default="aims",
+                  help="Set the format of geometry files to either vasp or aims. Default is aims.")
+parser.add_option("-s",
+                  action="store", type="int", dest="input_spacegroup", default=1000,
+                  help="The spacegroup number of the input crystal structure if you wish to check that spglib recognises the correct symmetry for your input structure.")
+parser.add_option("-x",
+                  action="store", type="int", dest="x_dim", default=1,
+                  help="x-dimension of supercell you wish to generate. Default set to 1.")
+parser.add_option("-y",
+                  action="store", type="int", dest="y_dim", default=1,
+                  help="y-dimension of supercell you wish to generate. Default set to 1.")
+parser.add_option("-z",
+                  action="store", type="int", dest="z_dim", default=1,
+                  help="z dimension of supercell you wish to generate. Default set to 1.")
+parser.add_option("-v",
+                  action="store", type="string", dest="vac", default="no_vacancy",
+                  help="Specify the species to remove from the structure when creating vacancies.")
+parser.add_option("-a",
+                  action="store", type="string", dest="anti_in", default="no_antisite",
+                  help="Specify the species to add into the crystal when forming an antisite.")
+parser.add_option("-b",
+                  action="store", type="string", dest="anti_out", default="no_antisite",
+                  help="Specify the species to be replaced from the crystal when forming an antisite.")
+(options, args) = parser.parse_args()
+
+# Reading in command line inputs
+geom_file = options.input_file
+geom_format = options.format
+spacegroup = options.input_spacegroup
+xdim = options.x_dim
+ydim = options.y_dim
+zdim = options.z_dim
+vacancy = options.vac
+antisite_in = options.anti_in
+antisite_out = options.anti_out
+
+
+# ----------------------------------------------------------------------------------------------------------
+# Read input geometry file and check symmetry of input file is recognised by spglib
+# ----------------------------------------------------------------------------------------------------------
+
+# Set tolerance for recognising symmetry
+tolerance = 1.0e-5;
+
+if (geom_format == "aims"):
+  structure = ReadAIMSGeometryFile(geom_file);
+else:
+  structure = ReadPOSCARFile(geom_file);
+
+sgNumber, sgString = structure.GetSpacegroup(tolerance = tolerance);
+
+# If spacegroup is not default value of 1000, assume user wishes to check the symmetry for the spacegroup they entered
+if (spacegroup != 1000):
+  if (sgNumber != spacegroup):
+    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure?".format(sgNumber, spacegroup));
+  else:
+    print("Good news, spglib has recognised your input structure spacegroup as {0}, you're good to go!".format(spacegroup));
+
+# ----------------------------------------------------------------------------------------------------------
+# Generate supercell and defects requested by user
+# ----------------------------------------------------------------------------------------------------------
+
+supercell = structure.GetSupercell((xdim, ydim, zdim));
+
+# Generating vacancies if requested by user
+if (vacancy != "no_vacancy"):
+  substitutions = [(vacancy, None)];
+  # Use the AtomicSubstitutions convenience function to generate the defective structures.
+  _, resultSet = AtomicSubstitutions(
+    supercell, substitutions
+    );
+  # Export the results.
+#  ExportAtomicSubstitutionResultSet(
+#      resultSet, prefix = "V-{0}".format(vacancy), workingDirectory = r"VacancySupercells", fileFormat = geom_format
+#      );
+  # Export the results with updated Transformer functions (09.08.17)
+  ExportResultSet(
+      resultSet, prefix = "V-{0}".format(vacancy), workingDirectory = r"VacancySupercells", fileFormat = geom_format
+      );
+
+# Generating antisite if requested by user
+if (antisite_in != "no_antisite"):
+   substitutions = [(antisite_out, antisite_in)];
+   # Use the AtomicSubstitutions convenience function to generate the defective structures.
+   _, resultSet = AtomicSubstitutions(
+    supercell, substitutions
+    );
+   # Export the results.
+   ExportResultSet(
+      resultSet, prefix = "{0}-{1}".format(antisite_in, antisite_out), workingDirectory = r"AntisiteSupercells", fileFormat = geom_format
+      );
+
+```
+
+# Outputs
+The python script will generate a directory, either 'antisite_supercells' or 'vacancy_supercells', depending on which type of defect the user requested when running the script. Within this directory there are then compressed directories (open with `tar -xvf directory_name`). The directory with '001' in the name, is always the perfect supercell without any defects for reference. All subsequent directories then contain defect supercells. Within these directories, the supercell geometries are of the same space group and contain the space group in their filename, after 'SG_'. Transformer only outputs the symmetry inequivalent defect structures, so to ensure you have calculated the formation energy of all possible defects of a specified type, you need to run calculations for all of the geometries outputted by Transformer.
+
+## Locating defects
+In large supercells for complex systems, it can be difficult to locate defects by eye, especially intrinsic defects. An easy way to help here is to run another instance of the defect generation, but with an antisite of a very easy-to-see extrinsic species, below I show an example of using an As-on-Cu antisite in CZTS. Transformer treats generating a vacancy as the same as an 'empty antisite', so whatever defect locations are identified by symmetry for an extrinsic antisite defect, will be the same as that for an intrinsic defect, vacancy or antisite.
+
+![image](https://user-images.githubusercontent.com/8959058/28570861-fe583046-7137-11e7-9855-29269e648797.png)
