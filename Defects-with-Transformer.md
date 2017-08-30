@@ -17,11 +17,100 @@ This first step allows you to check that spglib (libraries used by Transformer) 
 This first script also outputs the number of inequivalent species of each kind indentified by Transformer with the selected tolerance. This is useful to know for step 2 since, for example, the number of unique sites of Cu would tell us how many something-on-Cu antisite defects or Cu vacancies to expect for the structure.
 
 ```python
-# Add new script!
+
+### User inputs
+# -i specifies name of geometry file of unit cell, default is geometry.in
+# -f sets format as vasp or FHI-aims, options are vasp or aims, default is aims
+# -s sets expected space group of input unit cell (number) so we can check that spglib recognises the correct symmetry for the input file (if left blank the script doesn't check the symmetry with spglib)
+# -t sets the tolerance for recognising the symmetry of the structure, default is 1.0e-5
+
+# ----------------------------------------------------------------------------------------------------------
+# Imports
+# ----------------------------------------------------------------------------------------------------------
+
+# For command line arguments
+from optparse import OptionParser
+
+# Routines from Transformer
+from Transformer.IO import ReadAIMSGeometryFile;
+from Transformer.IO import ReadPOSCARFile;
+from Transformer.ConvenienceFunctions.BatchIO import ExportResultSet;
+from Transformer.ConvenienceFunctions.Substitutions import AtomicSubstitutions;
+from Transformer.Constants import AtomicNumberToSymbol;
+
+# ----------------------------------------------------------------------------------------------------------
+# Read in and store user command line options
+# ----------------------------------------------------------------------------------------------------------
+
+parser = OptionParser()
+parser.add_option("-i",
+                  action="store", type="string", dest="input_file", default="geometry.in",
+                  help="The filename for the unit cell geometry file. Default is geometry.in.")
+parser.add_option("-f",
+                  action="store", type="string", dest="format", default="aims",
+                  help="Set the format of geometry files to either vasp or aims. Default is aims.")
+parser.add_option("-s",
+                  action="store", type="int", dest="input_spacegroup", default=1000,
+                  help="The spacegroup number of the input crystal structure if you wish to check that spglib
+parser.add_option("-t",
+                  action="store", type="float", dest="symm_tolerance", default=1.0e-5,
+                  help="The tolerance for recognising the symmetry of the crystal structure.")
+(options, args) = parser.parse_args()
+
+# Reading in command line inputs
+geom_file = options.input_file
+geom_format = options.format
+spacegroup = options.input_spacegroup
+tolerance = options.symm_tolerance
+
+# ----------------------------------------------------------------------------------------------------------
+# Read input geometry file and check symmetry of input file is recognised by spglib
+# ----------------------------------------------------------------------------------------------------------
+
+if (geom_format == "aims"):
+  structure = ReadAIMSGeometryFile(geom_file);
+else:
+  structure = ReadPOSCARFile(geom_file);
+
+sgNumber, sgString = structure.GetSpacegroup(tolerance = tolerance);
+
+# If spacegroup is not default value of 1000, assume user wishes to check the symmetry for the spacegroup they entered
+if (spacegroup != 1000):
+  if (sgNumber != spacegroup):
+    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure?".format(sgNumber, spacegroup));
+  else:
+    print("Good news, spglib has recognised your input structure spacegroup as {0}, you're good to go!".format(spacegroup));
+
+# ----------------------------------------------------------------------------------------------------------
+# **** Jonathan's stuff *****
+# ----------------------------------------------------------------------------------------------------------
+
+from Transformer.Constants import AtomicNumberToSymbol;
+from Transformer.IO.AIMS import ReadAIMSGeometryFile;
+
+structure = ReadAIMSGeometryFile(r"geometry.in");
+structure = structure.GetSupercell((1, 1, 1));
+
+tolerance = 5.0e-5;
+
+sgNumber, sgSymbol = structure.GetSpacegroup(tolerance);
+
+print("Spacegroup is: {0} ({1})".format(sgNumber, sgSymbol));
+print("");
+
+indices, counts = structure.GetUniqueAtomIndices(tolerance);
+atomTypeNumbers = structure.GetAtomTypeNumbers();
+
+print("Unique atoms (site degeneracy):");
+
+for index, count in zip(indices, counts):
+    print("{0: >2} {1: >3} ({2: >2})".format(AtomicNumberToSymbol(atomTypeNumbers[index]), index, count));
+
+
 ```
 
 ## Step 2: Generate those defects!
-Below is a python script workflow for generating defect supercells using symmetry. The script makes use of different command line arguments as options for the user, each of which are explained towards the top of the script. There are also some default values set so that you do not have to enter the information every time you run the script. You can change these to suit your needs.
+Below is a python script workflow for generating defect supercells using symmetry. The script makes use of different command line arguments as options for the user, each of which are explained towards the top of the script. There are also some default values set so that you do not have to enter the information every time you run the script. You can change these to suit your needs (and save yourself some typing!).
 
 Transformer can be used to generate a supercell from a unit cell, to set the dimensions use the -x, -y, -z flags. The default, however, is set to a 1x1x1 supercell, i.e. not generating a supercell from the input at all. Transformer can also be used to generate defect supercell structures from geometry files in the format of vasp or FHI-aims, this can be set by the flag '-f. 
 
@@ -39,7 +128,7 @@ This would firstly generate a 2x2x2 supercell of the input file and then all sym
 ### User inputs:
 # -i specifies name of geometry file of unit cell, default is geometry.in
 # -f sets format as vasp or FHI-aims, options are vasp or aims, default is aims
-# -s sets expected space group of input unit cell (number) so we can check that spglib recognises the correct symmetry for the input file (if left blank the script doesn't check the symmetry with spglib)
+# -t sets the tolerance for recognising the symmetry of the structure, default is 1.0e-5 (same as in step 1)
 # -x, y, z sets desired supercell dimensions, if not specified default is set to 1x1x1
 # -v specifies type of vacancy the user wishes to generate, e.g. '-v S' would be sulfur vacancies
 # -a specifies the species to place into the lattice as an antisite
@@ -75,9 +164,9 @@ parser.add_option("-i",
 parser.add_option("-f",
                   action="store", type="string", dest="format", default="aims",
                   help="Set the format of geometry files to either vasp or aims. Default is aims.")
-parser.add_option("-s",
-                  action="store", type="int", dest="input_spacegroup", default=1000,
-                  help="The spacegroup number of the input crystal structure if you wish to check that spglib recognises the correct symmetry for your input structure.")
+parser.add_option("-t",
+                  action="store", type="float", dest="symm_tolerance", default=1.0e-5,
+                  help="The tolerance for recognising the symmetry of the crystal structure.")
 parser.add_option("-x",
                   action="store", type="int", dest="x_dim", default=1,
                   help="x-dimension of supercell you wish to generate. Default set to 1.")
@@ -101,35 +190,13 @@ parser.add_option("-b",
 # Reading in command line inputs
 geom_file = options.input_file
 geom_format = options.format
-spacegroup = options.input_spacegroup
+tolerance = options.symm_tolerance
 xdim = options.x_dim
 ydim = options.y_dim
 zdim = options.z_dim
 vacancy = options.vac
 antisite_in = options.anti_in
 antisite_out = options.anti_out
-
-
-# ----------------------------------------------------------------------------------------------------------
-# Read input geometry file and check symmetry of input file is recognised by spglib
-# ----------------------------------------------------------------------------------------------------------
-
-# Set tolerance for recognising symmetry
-tolerance = 1.0e-5;
-
-if (geom_format == "aims"):
-  structure = ReadAIMSGeometryFile(geom_file);
-else:
-  structure = ReadPOSCARFile(geom_file);
-
-sgNumber, sgString = structure.GetSpacegroup(tolerance = tolerance);
-
-# If spacegroup is not default value of 1000, assume user wishes to check the symmetry for the spacegroup they entered
-if (spacegroup != 1000):
-  if (sgNumber != spacegroup):
-    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure?".format(sgNumber, spacegroup));
-  else:
-    print("Good news, spglib has recognised your input structure spacegroup as {0}, you're good to go!".format(spacegroup));
 
 # ----------------------------------------------------------------------------------------------------------
 # Generate supercell and defects requested by user
@@ -142,7 +209,7 @@ if (vacancy != "no_vacancy"):
   substitutions = [(vacancy, None)];
   # Use the AtomicSubstitutions convenience function to generate the defective structures.
   _, resultSet = AtomicSubstitutions(
-    supercell, substitutions
+    supercell, substitutions, tolerance = tolerance
     );
   # Export the results.
 #  ExportAtomicSubstitutionResultSet(
@@ -158,7 +225,7 @@ if (antisite_in != "no_antisite"):
    substitutions = [(antisite_out, antisite_in)];
    # Use the AtomicSubstitutions convenience function to generate the defective structures.
    _, resultSet = AtomicSubstitutions(
-    supercell, substitutions
+    supercell, substitutions, tolerance = tolerance
     );
    # Export the results.
    ExportResultSet(
