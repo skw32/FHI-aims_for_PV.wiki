@@ -1,4 +1,3 @@
-# Plotting DOS and pDOS of a semiconductor
 Below is a script for plotting the DOS and pDOS of a semiconductor, with the pDOS for up to 4 species. The script is a python script for python2 with command line arguments for each species pDOS you wish to include. User inputs into the script are also required for the band gap (Eg) and VBM to shift the zero of energy to the VBM and also to mark the VBM and CBM onto the plot. Please see comments at the top of the script for further instructions on usage.
 
 *Note: script currently uses old version on NumPy, will need to remove 'skiprows' from loadtxt function to be compatible with latest version of NumPy*
