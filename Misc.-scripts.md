@@ -5,7 +5,7 @@ Below is a script for plotting the DOS and pDOS of a semiconductor, with the pDO
 
 
 ## Example plot
-<img src="https://user-images.githubusercontent.com/8959058/29883291-c3d33b96-8da7-11e7-98e9-389539ea2ea7.png" width="400">
+<img src="https://user-images.githubusercontent.com/8959058/29883291-c3d33b96-8da7-11e7-98e9-389539ea2ea7.png" width="500">
 
 ## Python script
 
