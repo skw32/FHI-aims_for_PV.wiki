@@ -2,7 +2,7 @@ This is a guide for generating geometry files for defect calculations using the 
 
 The libraries are used the identify all symmetry-inequivalent point defects of a particular type within a supercell. For example, in Cu2ZnSnS4 (CZTS) there are two crystallographically distinct Cu sites within the primitive unit cell. Therefore, an antisite on a Cu site would have two unique locations where you could replace a Cu ion. 
 
-Currently, this setup may only be used to set up supercells for vacancies and antisites (i.e. just not interstitials currently).
+**Currently, this setup may only be used to set up supercells for vacancies and antisites (i.e. just not interstitials currently).**
 
 # Getting Started
 To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) and then use the python script described in the next section. For the latest version of Transformer (current date 29.08.17), to see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
@@ -10,15 +10,26 @@ To use this setup, you just need to install the Transformer libraries, as explai
 Note that you may also get an error message if you don't have an icc compiler, but this isn't necessary for Transformer. Any uses of Cython (C) extensions can fall back on NumPy routines, the former is more important for speed up very large systems and larger numbers of defects than point defects.
 
 # Using the python script workflow
+
+## Step 1: Check the structure
+This first step allows you to check that spglib (libraries used by Transformer) recognises the correct space group for your input structure. Transformer recognises inequivalent defects based on the symmetry of the crystal structure, so if you have a relaxed input geometry, it is important that Transformer still picks up the correct space group for the structure. It may be necessary to adjust the tolerance until the correct space group has been identified. If the tolerance needed to recognise the correct symmetry is less than the default of this script (1.0e-5), then this must be added as a command line option when running the script in step 2.
+
+This first script also outputs the number of inequivalent species of each kind indentified by Transformer with the selected tolerance. This is useful to know for step 2 since, for example, the number of unique sites of Cu would tell us how many something-on-Cu antisite defects or Cu vacancies to expect for the structure.
+
+```python
+# Add new script!
+```
+
+## Step 2: Generate those defects!
 Below is a python script workflow for generating defect supercells using symmetry. The script makes use of different command line arguments as options for the user, each of which are explained towards the top of the script. There are also some default values set so that you do not have to enter the information every time you run the script. You can change these to suit your needs.
 
-Transformer can be used to generate a supercell from a unit cell, to set the dimensions use the -x, -y, -z flags. The default, however, is set to a 1x1x1 supercell, i.e. not generating a supercell from the input at all. Transformer can also be used to generate defect supercell structures from geometry files in the format of vasp or FHI-aims, this can be set by the flag '-f. The option to check the symmetry has also been add with the '-s' flag. This feature has been included because Transformer recognises inequivalent defects based on the symmetry of the crystal structure, so if you have a relaxed input geometry, it is important that Transformer recognises the correct space group for your structure. However, a default is set so that you do not have to check the symmetry each time you run the script. If you do check it however, the result of your space group check will be in the first line of the terminal output from the script.
+Transformer can be used to generate a supercell from a unit cell, to set the dimensions use the -x, -y, -z flags. The default, however, is set to a 1x1x1 supercell, i.e. not generating a supercell from the input at all. Transformer can also be used to generate defect supercell structures from geometry files in the format of vasp or FHI-aims, this can be set by the flag '-f. 
 
 An example of running the below python script would be:
 
-`python3 defects_workflow.py -s 82 -i CZTS.in -f aims -x 2 -y 2 -z 2 -a As -b Cu`
+`python3 defects_workflow.py -i CZTS.in -f aims -x 2 -y 2 -z 2 -a As -b Cu`
 
-This would firstly check that the space group of Cu2ZnSnS4 (CZTS) is recognised by Transformer for the input file specified. It would then generate a 2x2x2 supercell of the input file. It would then generate all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating up a lot of structures!
+This would firstly generate a 2x2x2 supercell of the input file and then all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating up a lot of structures!
 
 ```python
 # A workflow for setting up supercell geometry files for defect calculations with either vasp or FHI-aims (currently only for vacancies or antisites)
@@ -153,7 +164,6 @@ if (antisite_in != "no_antisite"):
    ExportResultSet(
       resultSet, prefix = "{0}-{1}".format(antisite_in, antisite_out), workingDirectory = r"AntisiteSupercells", fileFormat = geom_format
       );
-
 ```
 
 # Outputs
