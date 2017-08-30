@@ -5,5 +5,5 @@ This page contains a collection of tools for simulating various material propert
 ## Toolkit
 1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry)
 2. [Setting up supercells for defect calculations](Defects-with-Transformer)
-3. [Band alignment](Band-alignment)
+3. [Band alignment](MacroDensity-band-alignment)
 4. [Misc. plotting scripts](Misc.-scripts)
