@@ -3,7 +3,7 @@
 This page contains a collection of tools for simulating various material properties relevant for photovoltaic materials with the electronic structure software package [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/). Where tools were not developed by me (which is often the case), credit and links to original repos are given.
 
 ## Toolkit
-1. [Converting between geometry input files for VASP and FHI-aims](Convert-geometry)
+1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry)
 2. [Setting up supercells for defect calculations](Defects-with-Transformer)
 3. [Band alignment](Band-alignment)
 4. [Misc. plotting scripts](Misc.-scripts)
