@@ -6,4 +6,4 @@ For most things I would highly recommend the FHI-aims manual, but this page cont
 1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry)
 2. [Setting up supercells for defect calculations](Defects-with-Transformer)
 3. [Band alignment](MacroDensity-band-alignment)
-4. [Misc. plotting scripts](Misc.-scripts)
+4. [Plotting the DOS and pDOS](Plotting DOS and pDOS)
