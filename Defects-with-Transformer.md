@@ -79,25 +79,14 @@ sgNumber, sgString = structure.GetSpacegroup(tolerance = tolerance);
 # If spacegroup is not default value of 1000, assume user wishes to check the symmetry for the spacegroup they entered
 if (spacegroup != 1000):
   if (sgNumber != spacegroup):
-    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure?".format(sgNumber, spacegroup));
+    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure? Or try reducing the tolerance a little. Maybe 5.0e-5?".format(sgNumber, spacegroup));
   else:
     print("Good news, spglib has recognised your input structure spacegroup as {0}, you're good to go!".format(spacegroup));
 
 # ----------------------------------------------------------------------------------------------------------
-# **** Jonathan's stuff *****
+# Outputting number of inequivalent sites for each species
 # ----------------------------------------------------------------------------------------------------------
 
-from Transformer.Constants import AtomicNumberToSymbol;
-from Transformer.IO.AIMS import ReadAIMSGeometryFile;
-
-structure = ReadAIMSGeometryFile(r"geometry.in");
-structure = structure.GetSupercell((1, 1, 1));
-
-tolerance = 5.0e-5;
-
-sgNumber, sgSymbol = structure.GetSpacegroup(tolerance);
-
-print("Spacegroup is: {0} ({1})".format(sgNumber, sgSymbol));
 print("");
 
 indices, counts = structure.GetUniqueAtomIndices(tolerance);
@@ -107,8 +96,6 @@ print("Unique atoms (site degeneracy):");
 
 for index, count in zip(indices, counts):
     print("{0: >2} {1: >3} ({2: >2})".format(AtomicNumberToSymbol(atomTypeNumbers[index]), index, count));
-
-
 ```
 
 ## Step 2: Generate those defects!
