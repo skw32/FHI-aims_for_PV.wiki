@@ -14,7 +14,9 @@ Note that you may also get an error message if you don't have an icc compiler, b
 ## Step 1: Check the structure
 This first step allows you to check that spglib (libraries used by Transformer) recognises the correct space group for your input structure. Transformer recognises inequivalent defects based on the symmetry of the crystal structure, so if you have a relaxed input geometry, it is important that Transformer still picks up the correct space group for the structure. It may be necessary to adjust the tolerance until the correct space group has been identified. If the tolerance needed to recognise the correct symmetry is less than the default of this script (1.0e-5), then this must be added as a command line option when running the script in step 2.
 
-This first script also outputs the number of inequivalent species of each kind indentified by Transformer with the selected tolerance. This is useful to know for step 2 since, for example, the number of unique sites of Cu would tell us how many something-on-Cu antisite defects or Cu vacancies to expect for the structure.
+This first script also outputs the number of inequivalent species of each kind identified by Transformer with the selected tolerance. This is useful to know for step 2 since, for example, the number of unique sites of Cu would tell us how many something-on-Cu antisite defects or Cu vacancies to expect for the structure. An example of running the script is given below.
+
+`python3 check_structure.py -i CZTS.in -s 82 -f aims -t 5.0e-5`
 
 ```python
 
@@ -116,7 +118,7 @@ Transformer can be used to generate a supercell from a unit cell, to set the dim
 
 An example of running the below python script would be:
 
-`python3 defects_workflow.py -i CZTS.in -f aims -x 2 -y 2 -z 2 -a As -b Cu`
+`python3 generate_defects.py -i CZTS.in -f aims -x 2 -y 2 -z 2 -a As -b Cu`
 
 This would firstly generate a 2x2x2 supercell of the input file and then all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating up a lot of structures!
 
