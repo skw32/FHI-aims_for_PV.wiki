@@ -60,16 +60,16 @@ np.savetxt(output_file,planar)
 ```
 
 # Calculating IPs
-IP = D_s - \(\epsilon\)_VBM
+IP = D_s - epsilon_{VBM}
 
 IP = ionisation potential
 D_s = surface dipole
-\(\epsilon\)_VBM = eigenvalue of VBM from bulk calculation
+epsilon_{VBM} = eigenvalue of VBM from bulk calculation
 To obtain the surface dipole, take the difference between the plateaus in the macroscopic average of the potential across the slab plotting in the script above. The plateaus correspond to the macroscopic average of the potential across the slab and also in the vacuum region close to the slab.
 
 
 # Calculating EAs
-EA = IP - $E_g$
+EA = IP - Eg
 
 EA = electron affinity
 Eg = band gap from bulk calculation
