@@ -16,7 +16,7 @@ Image taken from doi: 10.1039/c5mh00160a
 ***
 
 # Cube files from FHI-aims
-See sections of the FHI-aims manual on ESP (electro static potential) charges and use the tag: `output esp output_cube`
+See sections of the FHI-aims manual on ESP (electro static potential) charges and use the control.in tag: `output esp output_cube`
 
 Expect issues because of vacuum???
 
