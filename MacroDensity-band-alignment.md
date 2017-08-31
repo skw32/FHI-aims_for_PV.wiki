@@ -18,7 +18,7 @@ Image taken from doi: 10.1039/c5mh00160a
 # Cube files from FHI-aims
 See sections of the FHI-aims manual on ESP (electro static potential) charges and use the control.in tag: `output esp output_cube`
 
-Expect issues because of vacuum???
+Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 
 # Obtaining the potential across a slab from cube files
 To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your cube file, the finite dimension of your slab as lattice_vector and whatever you'd like your output plot to be called.
