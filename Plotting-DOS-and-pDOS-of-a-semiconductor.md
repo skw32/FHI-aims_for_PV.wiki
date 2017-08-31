@@ -1,9 +1,8 @@
-Below is a script for plotting the DOS and pDOS of a semiconductor, with the pDOS for up to 4 species. The script is a python script for python3 with command line arguments for each species pDOS you wish to include. User inputs into the script are also required for the band gap (Eg) and VBM to shift the zero of energy to the VBM and also to mark the VBM and CBM onto the plot. Please see comments at the top of the script for further instructions on usage and an example for running the script is given below.
+Below is a script for plotting the DOS and pDOS of a semiconductor, with the pDOS for up to 4 species. The script is a python script for python3 with command line arguments for each species pDOS you wish to include. 
 
-*Note: script currently uses old version on NumPy, will need to remove 'skiprows' from loadtxt function to be compatible with latest version of NumPy*
+User inputs into the script are required to set the limits for the y-axis and also (if desired) for the band gap (Eg) and VBM to shift the zero of energy to the VBM and also to mark the VBM and CBM onto the plot. Please see comments at the top of the script for further instructions on usage and an example for running the script is given below.
 
 `python3 plot_DOS+pDOS.py Cu As S`
-
 
 ## Example plot
 <img src="https://user-images.githubusercontent.com/8959058/29883291-c3d33b96-8da7-11e7-98e9-389539ea2ea7.png" width="500">
@@ -11,7 +10,7 @@ Below is a script for plotting the DOS and pDOS of a semiconductor, with the pDO
 ## plot_DOS+pDOS.py
 
 ```python
- This is a script written by S. K. Wallace for plotting the total DOS and species DOS from an FHI-aims output for up to 4 species
+# This is a script written by S. K. Wallace for plotting the total DOS and species DOS from an FHI-aims output for up to 4 species
 #
 ### Basic usage
 # To run the script use:
