@@ -5,7 +5,10 @@ This page gives a guide for calculating the ionisation potential (IP) and electr
 Firstly, you need to install [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries. Other than that, you need to have performed a bulk calculation of the material you wish to study to obtain the eigenvalue of the VBM and also the band gap (Eg). To obtain the EA from the IP we subtract the calculated band gap from the IP (see image below). You also need to have geometry files for the surface slabs you wish to calculate the IP and EA for.
 
 <img src="https://user-images.githubusercontent.com/8959058/29928096-fc688d04-8e5f-11e7-8bc4-c6dbd8e09e20.png" width="350">
+
 Image taken from doi: 10.1039/c5mh00160a
+
+***
 
 
 ```python
