@@ -5,7 +5,7 @@ The libraries are used the identify all symmetry-inequivalent point defects of a
 **Currently, this setup may only be used to set up supercells for vacancies and antisites (i.e. just not interstitials currently).**
 
 # Getting Started
-To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) and then use the python script described in the next section. For the latest version of Transformer (current date 29.08.17), to see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
+To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) and then use the python script described in the next section. To see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
 
 Note that you may also get an error message if you don't have an icc compiler, but this isn't necessary for Transformer. Any uses of Cython (C) extensions can fall back on NumPy routines, the former is more important for speed up very large systems and larger numbers of defects than point defects.
 
