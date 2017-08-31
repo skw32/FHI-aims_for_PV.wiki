@@ -104,6 +104,10 @@ for index, count in zip(indices, counts):
     print("{0: >2} ({1: >2})".format(AtomicNumberToSymbol(atomTypeNumbers[index]), count));
 ```
 
+
+***
+
+
 ## Step 2: Generate those defects!
 Below is a python script workflow for generating defect supercells using symmetry. The script makes use of different command line arguments as options for the user, each of which are explained towards the top of the script. There are also some default values set so that you do not have to enter the information every time you run the script. You can change these to suit your needs (and save yourself some typing!).
 
@@ -233,6 +237,10 @@ if (antisite_in != "no_antisite"):
       resultSet, prefix = "{0}-{1}".format(antisite_in, antisite_out), workingDirectory = r"AntisiteSupercells", fileFormat = geom_format
       );
 ```
+
+
+***
+
 
 # Outputs
 The python script will generate a directory, either 'antisite_supercells' or 'vacancy_supercells', depending on which type of defect the user requested when running the script. Within this directory there are then compressed directories (open with `tar -xvf directory_name`). The directory with '001' in the name, is always the perfect supercell without any defects for reference. All subsequent directories then contain defect supercells. Within these directories, the supercell geometries are of the same space group and contain the space group in their filename, after 'SG_'. Transformer only outputs the symmetry inequivalent defect structures, so to ensure you have calculated the formation energy of all possible defects of a specified type, you need to run calculations for all of the geometries outputted by Transformer.
