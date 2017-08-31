@@ -7,7 +7,7 @@ And if you're generally interested in band alignments for photovoltaic devices, 
 ).
 
 # Getting started
-Firstly, you need to install [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries. Other than that, you need to have performed a bulk calculation of the material you wish to study to obtain the eigenvalue of the VBM and also the band gap (Eg). To obtain the EA from the IP we subtract the calculated band gap from the IP (see image below). You also need to have geometry files for the surface slabs you wish to calculate the IP and EA for.
+Firstly, you need to install [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries. Other than that, you need to have performed a bulk calculation of the material you wish to study to obtain the eigenvalue of the VBM and also the band gap (Eg). To obtain the EA from the IP we subtract the calculated band gap from the IP (see image below). You also need to have geometry files for the surface slabs you wish to calculate the IP and EA for. It's also important to make sure that you have a sufficiently large vacuum gap in your slab cell.
 
 <img src="https://user-images.githubusercontent.com/8959058/29928096-fc688d04-8e5f-11e7-8bc4-c6dbd8e09e20.png" width="350">
 
@@ -17,7 +17,7 @@ Image taken from doi: 10.1039/c5mh00160a
 
 # Cube files from FHI-aims
 
-# Obtaining the potential of slabs from cube files
+# Obtaining the potential across a slab from cube files
 
 ```python
 
@@ -69,7 +69,7 @@ To obtain the surface dipole, take the difference between the plateaus in the ma
 
 
 # Calculating EAs
-EA = IP - Eg
+EA = IP - $E_g$
 
 EA = electron affinity
 Eg = band gap from bulk calculation
