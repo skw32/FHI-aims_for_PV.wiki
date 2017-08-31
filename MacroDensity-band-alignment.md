@@ -1,6 +1,11 @@
 # Under construction
 This page gives a guide for calculating the ionisation potential (IP) and electron affinity (EA) of a semiconductor using [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries written by K. T. Butler and with electrostatic potential cube files outputted from FHI-aims.
 
+This is based on the original tutorial found [here](https://github.com/WMD-group/MacroDensity/blob/master/tutorials/Slab/SlabCalculation.ipynb) using vasp outputs.
+
+And if you're generally interested in band alignments for photovoltaic devices, I'd recommend looking into [ELS](https://github.com/keeeto/ElectronicLatticeMatch
+).
+
 # Getting started
 Firstly, you need to install [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries. Other than that, you need to have performed a bulk calculation of the material you wish to study to obtain the eigenvalue of the VBM and also the band gap (Eg). To obtain the EA from the IP we subtract the calculated band gap from the IP (see image below). You also need to have geometry files for the surface slabs you wish to calculate the IP and EA for.
 
@@ -10,6 +15,9 @@ Image taken from doi: 10.1039/c5mh00160a
 
 ***
 
+# Cube files from FHI-aims
+
+# Obtaining the potential of slabs from cube files
 
 ```python
 
@@ -50,3 +58,18 @@ plt.savefig('Planar.eps')
 np.savetxt(output_file,planar)
 ##------------------------------------------------------------------
 ```
+
+# Calculating IPs
+IP = D_s - \(\epsilon\)_VBM
+
+IP = ionisation potential
+D_s = surface dipole
+\(\epsilon\)_VBM = eigenvalue of VBM from bulk calculation
+To obtain the surface dipole, take the difference between the plateaus in the macroscopic average of the potential across the slab plotting in the script above. The plateaus correspond to the macroscopic average of the potential across the slab and also in the vacuum region close to the slab.
+
+
+# Calculating EAs
+EA = IP - Eg
+
+EA = electron affinity
+Eg = band gap from bulk calculation
