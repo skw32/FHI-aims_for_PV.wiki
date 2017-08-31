@@ -101,7 +101,7 @@ atomTypeNumbers = structure.GetAtomTypeNumbers();
 print("Unique atoms (site degeneracy):");
 
 for index, count in zip(indices, counts):
-    print("{0: >2} {1: >3} ({2: >2})".format(AtomicNumberToSymbol(atomTypeNumbers[index]), index, count));
+    print("{0: >2} ({1: >2})".format(AtomicNumberToSymbol(atomTypeNumbers[index]), count));
 ```
 
 ## Step 2: Generate those defects!
