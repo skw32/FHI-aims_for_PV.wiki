@@ -18,8 +18,8 @@ This first script also outputs the number of inequivalent species of each kind i
 
 `python3 check_structure.py -i CZTS.in -s 82 -f aims -t 5.0e-5`
 
+### check_structure.py
 ```python
-
 ### User inputs
 # -i specifies name of geometry file of unit cell, default is geometry.in
 # -f sets format as vasp or FHI-aims, options are vasp or aims, default is aims
@@ -53,7 +53,7 @@ parser.add_option("-f",
                   help="Set the format of geometry files to either vasp or aims. Default is aims.")
 parser.add_option("-s",
                   action="store", type="int", dest="input_spacegroup", default=1000,
-                  help="The spacegroup number of the input crystal structure if you wish to check that spglib
+                  help="The spacegroup number of the input crystal structure if you wish to check that spglib")
 parser.add_option("-t",
                   action="store", type="float", dest="symm_tolerance", default=1.0e-5,
                   help="The tolerance for recognising the symmetry of the crystal structure.")
@@ -76,11 +76,15 @@ else:
 
 sgNumber, sgString = structure.GetSpacegroup(tolerance = tolerance);
 
+print("");
+
 # If spacegroup is not default value of 1000, assume user wishes to check the symmetry for the spacegroup they entered
 if (spacegroup != 1000):
   if (sgNumber != spacegroup):
-    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure? Or try reducing the tolerance a little. Maybe 5.0e-5?".format(sgNumber, spacegroup));
+    print("Outcome of your symmetry check...");
+    print("Oh dear, spglib has recognised {0} as the spacegroup of your input structure, but you entered {1}. Maybe you should double check your structure? Or try reducing the tolerance a little using '-t'. Maybe 5.0e-5?".format(sgNumber, spacegroup));
   else:
+    print("Outcome of your symmetry check...");
     print("Good news, spglib has recognised your input structure spacegroup as {0}, you're good to go!".format(spacegroup));
 
 # ----------------------------------------------------------------------------------------------------------
