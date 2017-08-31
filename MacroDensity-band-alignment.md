@@ -18,6 +18,7 @@ Image taken from doi: 10.1039/c5mh00160a
 # Cube files from FHI-aims
 
 # Obtaining the potential across a slab from cube files
+To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your cube file, the finite dimension of your slab as lattice_vector and whatever you'd like your output plot to be called.
 
 ```python
 
@@ -27,6 +28,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import ase.io.cube
 
+### USER INPUTS ##################################################
 input_file = 'cube_002_total_density.cube'
 lattice_vector = 4.75
 output_file = 'planar.dat'
@@ -54,7 +56,7 @@ macro  = md.macroscopic_average(planar,lattice_vector,resolution_z)
 plt.plot(planar)
 plt.plot(macro)
 plt.savefig('Planar.eps')
-#plt.show()
+plt.show()
 np.savetxt(output_file,planar)
 ##------------------------------------------------------------------
 ```
