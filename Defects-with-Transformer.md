@@ -18,6 +18,8 @@ This first script also outputs the number of inequivalent species of each kind i
 
 `python3 check_structure.py -i CZTS.in -s 82 -f aims -t 5.0e-5`
 
+The output will check the space group against the number you enter as a command line option and then print the number of each symmetry equivalent instance of each species, where the degeneracy is given in brackets.
+
 ### check_structure.py
 ```python
 ### User inputs
@@ -113,6 +115,7 @@ An example of running the below python script would be:
 
 This would firstly generate a 2x2x2 supercell of the input file and then all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating up a lot of structures!
 
+### generate_defects.py
 ```python
 # A workflow for setting up supercell geometry files for defect calculations with either vasp or FHI-aims (currently only for vacancies or antisites)
 # Transformer libraries by J. M. Skelton
@@ -194,6 +197,11 @@ antisite_out = options.anti_out
 # ----------------------------------------------------------------------------------------------------------
 # Generate supercell and defects requested by user
 # ----------------------------------------------------------------------------------------------------------
+
+if (geom_format == "aims"):
+  structure = ReadAIMSGeometryFile(geom_file);
+else:
+  structure = ReadPOSCARFile(geom_file);
 
 supercell = structure.GetSupercell((xdim, ydim, zdim));
 
