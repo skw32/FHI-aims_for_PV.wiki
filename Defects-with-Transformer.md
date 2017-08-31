@@ -105,9 +105,6 @@ for index, count in zip(indices, counts):
 ```
 
 
-***
-
-
 ## Step 2: Generate those defects!
 Below is a python script workflow for generating defect supercells using symmetry. The script makes use of different command line arguments as options for the user, each of which are explained towards the top of the script. There are also some default values set so that you do not have to enter the information every time you run the script. You can change these to suit your needs (and save yourself some typing!).
 
@@ -237,9 +234,6 @@ if (antisite_in != "no_antisite"):
       resultSet, prefix = "{0}-{1}".format(antisite_in, antisite_out), workingDirectory = r"AntisiteSupercells", fileFormat = geom_format
       );
 ```
-
-
-***
 
 
 # Outputs
