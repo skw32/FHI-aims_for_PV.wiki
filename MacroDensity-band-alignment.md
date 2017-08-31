@@ -20,7 +20,7 @@ See sections of the FHI-aims manual on ESP (electro static potential) charges an
 
 Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 
-# Obtaining the potential across a slab from cube files
+# Plot the potential across a slab from cube files
 To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your cube file, the finite dimension of your slab as lattice_vector and whatever you'd like your output plot to be called.
 
 ```python
@@ -32,7 +32,7 @@ import matplotlib.pyplot as plt
 import ase.io.cube
 
 ### USER INPUTS ##################################################
-input_file = 'cube_002_total_density.cube'
+input_file = 'potential_esp_i.cube'
 lattice_vector = 4.75
 output_file = 'planar.dat'
 # No need to alter anything after here
