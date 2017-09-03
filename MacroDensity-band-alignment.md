@@ -1,5 +1,5 @@
 # Under construction
-This page gives a guide for calculating the ionisation potential (IP) and electron affinity (EA) of a semiconductor using [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries written by K. T. Butler and with electrostatic potential cube files outputted from FHI-aims.
+This page gives a guide for calculating the ionisation potential (IP) and electron affinity (EA) of a semiconductor using [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries written by K. T. Butler and with electrostatic potential (esp) cube files outputted from FHI-aims.
 
 This is based on the original tutorial found [here](https://github.com/WMD-group/MacroDensity/blob/master/tutorials/Slab/SlabCalculation.ipynb) using vasp outputs.
 
