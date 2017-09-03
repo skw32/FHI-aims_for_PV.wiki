@@ -114,7 +114,7 @@ An example of running the below python script would be:
 
 `python3 generate_defects.py -i CZTS.in -f aims -x 2 -y 2 -z 2 -a As -b Cu`
 
-This would firstly generate a 2x2x2 supercell of the input file and then all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating up a lot of structures!
+This would firstly generate a 2x2x2 supercell of the input file and then all symmetry inequivalent As-on-Cu antisites in the CZTS supercell. But note that some of the flags in this example were actually not necessary given the default settings currently in the python script below. This may save you some typing if you're generating a lot of structures!
 
 ### generate_defects.py
 ```python
@@ -237,7 +237,7 @@ if (antisite_in != "no_antisite"):
 
 
 # Outputs
-The python script will generate a directory, either 'antisite_supercells' or 'vacancy_supercells', depending on which type of defect the user requested when running the script. Within this directory there are then compressed directories (open with `tar -xvf directory_name`). The directory with '001' in the name, is always the perfect supercell without any defects for reference. All subsequent directories then contain defect supercells. Within these directories, the supercell geometries are of the same space group and contain the space group in their filename, after 'SG_'. Transformer only outputs the symmetry inequivalent defect structures, so to ensure you have calculated the formation energy of all possible defects of a specified type, you need to run calculations for all of the geometries outputted by Transformer.
+The python script will generate a directory, either 'AntisiteSupercells' or 'VacancySupercells', depending on which type of defect the user requested when running the script. Within this directory there are then compressed directories (open with `tar -xvf directory_name`). The directory with '001' in the name, is always the perfect supercell without any defects for reference. All subsequent directories then contain defect supercells. Within these directories, the supercell geometries are of the same space group and contain the space group in their filename, after 'SG_'. Transformer only outputs the symmetry inequivalent defect structures, so to ensure you have calculated the formation energy of all possible defects of a specified type, you need to run calculations for all of the geometries outputted by Transformer.
 
 ## Locating defects
 In large supercells for complex systems, it can be difficult to locate defects by eye, especially intrinsic defects. An easy way to help here is to run another instance of the defect generation, but with an antisite of a very easy-to-see extrinsic species, below I show an example of using an As-on-Cu antisite in CZTS. Transformer treats generating a vacancy as the same as an 'empty antisite', so whatever defect locations are identified by symmetry for an extrinsic antisite defect, will be the same as that for an intrinsic defect, vacancy or antisite.
