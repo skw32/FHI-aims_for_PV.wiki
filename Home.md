@@ -2,7 +2,7 @@
 
 This page contains a collection of tools (with instructions) to use with outputs from the electronic structure software package [FHI-aims](https://aimsclub.fhi-berlin.mpg.de/) for simulating and/ or analysing various material properties that are relevant for photovoltaic materials. Where tools were not developed by me (which is often the case), credit and links to original repos are given.
 
-**Disclaimer:** This repo is not formally affiliated with FHI-aims, so for any typos or errors I have but myself to blame! This wiki was initially intended as a useful record for my own reference, but I hope that it may be of some use to others in the quest for predicting the next class of best photovoltaic materials!
+**Disclaimer:** This wiki is not formally affiliated with FHI-aims, so for any typos or errors I have but myself to blame! This wiki was initially intended as a useful record for my own reference, but I hope that it may be of some use to others in the quest for predicting the next class of best photovoltaic materials!
 
 ## Toolkit
 1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry-files)
