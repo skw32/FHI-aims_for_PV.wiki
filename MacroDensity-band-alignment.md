@@ -18,6 +18,9 @@ Image taken from doi: 10.1039/c5mh00160a
 # Cube files from FHI-aims
 See sections of the FHI-aims manual on ESP (electro static potential) charges and use the control.in tag: `output esp output_cube`
 
+## Notes from FHI-aims manual:
+max_radius should not be larger than smallest lattice vector for pbc and radial grid
+
 Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 
 # Plot the potential across a slab from cube files
