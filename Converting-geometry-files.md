@@ -1,4 +1,4 @@
-This page contains a very basic script to allow for quick and easy conversion between geometry input files for FHI-aims or VASP software packages. Something I have not yet used, but I believe would be a more powerful tool than my script, is <a href="http://openbabel.org/wiki/Main_Page">Open Babel</a>.
+This page contains a very basic python script to allow for quick and easy conversion between geometry input files for FHI-aims or VASP software packages. Something I have not yet used, but I believe would be a more powerful tool than my script, is <a href="http://openbabel.org/wiki/Main_Page">Open Babel</a>.
 
 ## Using ase
 For this short script, you need to install the [ase](https://wiki.fysik.dtu.dk/ase/install.html) libraries. The script uses command line arguments, examples below convert between vasp and FHI-aims geometry files. Note that you need only specify the format for your input file, the script will automatically assume the other for the output. i.e if you input a geometry file for FHI-aims it will assume you want to write a POSCAR.
