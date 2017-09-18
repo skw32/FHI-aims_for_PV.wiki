@@ -4,7 +4,7 @@ This page gives a guide for calculating the ionisation potential (IP) and electr
 This is based on the original tutorial found [here](https://github.com/WMD-group/MacroDensity/blob/master/tutorials/Slab/SlabCalculation.ipynb) using vasp outputs.
 
 And if you're generally interested in band alignments for photovoltaic devices, I'd recommend looking into [ELS](https://github.com/keeeto/ElectronicLatticeMatch
-).
+) for screening for candidate contact materials using a database of IPs and EAs for various candidate contact materials.
 
 # Getting started
 Firstly, you need to install [MacroDensity](https://github.com/WMD-group/MacroDensity) libraries. Other than that, you need to have performed a bulk calculation of the material you wish to study to obtain the eigenvalue of the VBM and also the band gap (Eg). To obtain the EA from the IP we subtract the calculated band gap from the IP (see image below). You also need to have geometry files for the surface slabs you wish to calculate the IP and EA for. It's also important to make sure that you have a sufficiently large vacuum gap in your slab cell.
