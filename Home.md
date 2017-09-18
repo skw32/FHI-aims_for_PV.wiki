@@ -9,3 +9,5 @@ This page contains a collection of tools (with instructions) to use with outputs
 2. [Setting up supercells for defect calculations](Defects-with-Transformer)
 3. [Band alignment](MacroDensity-band-alignment)
 4. [Plotting the DOS and pDOS](Plotting-DOS-and-pDOS-of-a-semiconductor)
+5. [Plotting,-aligning-and-comparing-band-structures](Plotting, aligning and comparing band structures)
+6. [Calculating-effective-masses](Calculating charge carrier effective masses)
