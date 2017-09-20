@@ -104,7 +104,9 @@ done
 ``` 
 
 # Basic band structure plot and setting y-axis limit
-Below is a python script originally written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> and edited by <a href="https://scholar.google.co.uk/citations?user=eruLmgUAAAAJ&hl=en">Keith Butler</a> to allow the y-axis limits to be varied using command line options. The original script can be found in the FHI-aim utilities folder as 'aimsplot.py' An example of running the script would be: `python aimsplot_edited.py -y -3 3`
+Below is a python script originally written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> and edited by <a href="https://scholar.google.co.uk/citations?user=eruLmgUAAAAJ&hl=en">Keith Butler</a> to allow the y-axis limits to be varied using command line options. The original script can be found in the FHI-aim utilities folder as 'aimsplot.py' An example of running the script would be: 
+
+`python aimsplot_edited.py -y -3 3`
 
 ```python
 #############################################################################
@@ -454,7 +456,9 @@ This is an example of an old plot I generated, without the nice publication qual
 <img src="https://user-images.githubusercontent.com/8959058/30663713-cf92bfa8-9e08-11e7-8b47-e46a45d68093.png">
 
 To use this script you need a couple of command line arguments, an example is given below:
+
 `python aimsplot_compare.py 2 outputs_directory1 "title1" 0 optional_energy_range outputs_directory2 "title2" 0 optional_energy_range`
+
 Here the first command line argument (after 'aimplot_compare.py') is the number of band structures you want to plot together. The next is the name of the directory containing the outputs for the first band structure you want to plot, then the title to go on the legend for the plot. The 0 here is the offset, which is zero if you have already aligned the zero of energy to be the VBM as discussed earlier. The last command line argument for this plot is the option to set the energy range for the plot. You do not have to set this one. The next command line arguments are then the same things, but for the second plot you wish to generate.
 
 ```python
