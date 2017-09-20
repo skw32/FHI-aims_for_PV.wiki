@@ -1,14 +1,12 @@
-# Under construction
-
 This page contains a python script (written by <a href="https://scholar.google.com/citations?user=aV9L5CIAAAAJ&hl=en">Tong Zhu</a>) for calculating the effective mass (m*) tensor from curve fits to the band extrema at the VBM and CBM. If you use this methodology to calculate effective masses, please cite the following paper (I would also recommend the paper for more information on the method):
 >I2–II–IV–VI4 (I = Cu, Ag; II = Sr, Ba; IV = Ge, Sn; VI = S, Se): Chalcogenides for Thin-Film Photovoltaics<br>
 Tong Zhu, William P. Huhn, Garrett C. Wessler, Donghyeop Shin, Bayrammurad Saparov, David B. Mitzi, and Volker Blum<br>
 >Chemistry of Materials Article ASAP<br>
 >DOI: 10.1021/acs.chemmater.7b02638
 
-# Obtaining outputs to fit to
+# Obtaining outputs for m* fits
 Once a band structure has been calculated, additional band structures need to be calculated with a denser kgrid over the region close to the band extrema within 0.1 bohr-1. This is a little easier if your band extrema are at high symmetry points, but if not a little guesswork/ trial and error may need to calculate a denser band structure just in the correct region along the k-path. An example of selecting k-paths for m* calculations is given below.
-<img src="https://user-images.githubusercontent.com/8959058/30665773-69fc89f6-9e0f-11e7-9453-a9c8b6caca7c.png">
+<img src="https://user-images.githubusercontent.com/8959058/30667210-0788575a-9e14-11e7-8eb2-bf3bdf02b93e.png">
 
 # 2-step fitting procedure with the python script
 To fit to the band extrema, you firstly need the outputs for the band structure along the denser k-path as described above (i.e. the band100#.out files), but you also need the eigenstate number for the VBM and CBM found in the aims output. For this, search for the number of the highest energy eigenstate that is occupied and for the lowest energy eigenstate that is unoccupied. These will need to be inputted into the python script when you fit to each band extrema in turn. I have named this '**EIGEN_NUM**' in the script below, but note that the '-1' needs to be left as it is. Also make sure to put in the correct band filename 'band100#.out' for the k-path you wish to fit to.
