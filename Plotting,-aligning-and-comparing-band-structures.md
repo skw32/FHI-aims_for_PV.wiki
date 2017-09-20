@@ -1,10 +1,10 @@
 # Plotting band structures with FHI-aims
-This page contains a guide to using scripts written by <a href"https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> (with some minor edits) for plotting band structures using outputs from FHI-aims calculations. To generate the output, check the relevant section of the FHI-aims manual for calculating band structures.
+This page contains a guide to using scripts written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> (with some minor edits) for plotting band structures using outputs from FHI-aims calculations. To generate the output, check the relevant section of the FHI-aims manual for calculating band structures.
 
 The original scripts can also be found in the utilities folder in the aimsfiles git repository, but for ease, I have also included the current versions here (today being 20.09.17).
 
 ## Aligning the VBM with the zero of energy
-First, run a script written by <a href"https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> to align the zero of energy from your band structure calculates to be the VBM. This can also be found in the utilities folder, appropriately named 'set_band_structure_VBM_to_zero_energy.sh'.
+First, run a script written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> to align the zero of energy from your band structure calculates to be the VBM. This can also be found in the utilities folder, appropriately named 'set_band_structure_VBM_to_zero_energy.sh'.
 
 ```bash
 #!/bin/bash
@@ -102,11 +102,11 @@ for i in xrange(len(theFile1)):
 done
 ``` 
 
-Here's an example of a plot generated before and after aligning the zero of energy:
+Here's an example of a plot generated before and after aligning the zero of energy (note that the script shifts only the band structure, not the DOS):
 <img src="https://user-images.githubusercontent.com/8959058/30663163-faf1579c-9e06-11e7-9641-d94ebfaba85f.png">
 
 ## Basic band structure plot and setting y-axis limit
-Below is a script originally written by <a href"https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> and edited by <a href="https://scholar.google.co.uk/citations?hl=en&view_op=search_authors&mauthors=keith+butler">Keith Butler</a> to allow the y-axis limits to be varied using command line options. An example of running the script would be: `python aimsplot_edited.py -y -3 3`
+Below is a script originally written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> and edited by <a href="https://scholar.google.co.uk/citationshl=en&view_op=search_authors&mauthors=keith+butler">Keith Butler</a> to allow the y-axis limits to be varied using command line options. An example of running the script would be: `python aimsplot_edited.py -y -3 3`
 
 ```python
 
