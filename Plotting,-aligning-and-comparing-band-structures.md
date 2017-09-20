@@ -2,8 +2,10 @@ This page contains a guide to using scripts written by <a href="https://scholar.
 
 The original scripts can also be found in the utilities folder in the aimsfiles git repository, but for ease, I have also included the current versions here (today being 20.09.17).
 
-## Aligning the VBM with the zero of energy
-First, run a script written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> to align the zero of energy from your band structure calculates to be the VBM. This can also be found in the utilities folder, appropriately named 'set_band_structure_VBM_to_zero_energy.sh'.
+# Aligning the VBM with the zero of energy
+Here's an example of a plot generated before and after aligning the zero of energy (note that the script shifts only the band structure, not the DOS):
+<img src="https://user-images.githubusercontent.com/8959058/30663163-faf1579c-9e06-11e7-9641-d94ebfaba85f.png">
+First, run a bash script written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> to align the zero of energy from your band structure calculates to be the VBM. This can also be found in the utilities folder, appropriately named 'set_band_structure_VBM_to_zero_energy.sh'.
 
 ```bash
 #!/bin/bash
@@ -101,11 +103,8 @@ for i in xrange(len(theFile1)):
 done
 ``` 
 
-Here's an example of a plot generated before and after aligning the zero of energy (note that the script shifts only the band structure, not the DOS):
-<img src="https://user-images.githubusercontent.com/8959058/30663163-faf1579c-9e06-11e7-9641-d94ebfaba85f.png">
-
-## Basic band structure plot and setting y-axis limit
-Below is a script originally written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> and edited by <a href="https://scholar.google.co.uk/citations?user=eruLmgUAAAAJ&hl=en">Keith Butler</a> to allow the y-axis limits to be varied using command line options. An example of running the script would be: `python aimsplot_edited.py -y -3 3`
+# Basic band structure plot and setting y-axis limit
+Below is a python script originally written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> and edited by <a href="https://scholar.google.co.uk/citations?user=eruLmgUAAAAJ&hl=en">Keith Butler</a> to allow the y-axis limits to be varied using command line options. The original script can be found in the FHI-aim utilities folder as 'aimsplot.py' An example of running the script would be: `python aimsplot_edited.py -y -3 3`
 
 ```python
 #############################################################################
@@ -448,12 +447,15 @@ show()
 
 ``` 
 
-## Comparing band structures
-For comparing the band structure of different materials on the same plot, it is usually important to align the zero of energy to be the VBM for both materials, as outlined above. Below is another script written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> for generating this plot. Will has also added in a feature for publication quality plots, these are options that can be commented in or out at the top of the script. 
+# Comparing band structures
+For comparing the band structure of different materials on the same plot, it is usually important to align the zero of energy to be the VBM for both materials, as outlined above. Below is another script written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> for generating this plot and it can also be found in the FHI-aims utilities folder as 'aimsplot_compare.py'. Will has also added in a feature for publication quality plots, these are options that can be commented in or out at the top of the script. 
 
-`python aimsplot_compare.py #_plots (name_of_directory title_of_plot offset)*for_each_plot (E_min E_max)*optional`
+This is an example of an old plot I generated, without the nice publication quality settings Will has added into the script:
+<img src="https://user-images.githubusercontent.com/8959058/30663713-cf92bfa8-9e08-11e7-8b47-e46a45d68093.png">
 
-To use this script 
+To use this script you need a couple of command line arguments, an example is given below:
+`python aimsplot_compare.py 2 outputs_directory1 "title1" 0 optional_energy_range outputs_directory2 "title2" 0 optional_energy_range`
+Here the first command line argument (after 'aimplot_compare.py') is the number of band structures you want to plot together. The next is the name of the directory containing the outputs for the first band structure you want to plot, then the title to go on the legend for the plot. The 0 here is the offset, which is zero if you have already aligned the zero of energy to be the VBM as discussed earlier. The last command line argument for this plot is the option to set the energy range for the plot. You do not have to set this one. The next command line arguments are then the same things, but for the second plot you wish to generate.
 
 ```python
 #!/usr/bin/env python
@@ -754,6 +756,3 @@ connect('key_press_event', on_q_exit)
 show()
 
 ``` 
-
-This is an example of an old plot I generated, without the nice publication quality settings Will has added into the script:
-<img src="https://user-images.githubusercontent.com/8959058/30663713-cf92bfa8-9e08-11e7-8b47-e46a45d68093.png">
