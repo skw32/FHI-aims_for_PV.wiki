@@ -12,7 +12,7 @@ Once a band structure has been calculated, additional band structures need to be
 To fit to the band extrema, you firstly need the outputs for the band structure along the denser k-path as described above (i.e. the band100#.out files), but you also need the eigenstate number for the VBM and CBM found in the aims output. For this, search for the number of the highest energy eigenstate that is occupied and for the lowest energy eigenstate that is unoccupied. These will need to be inputted into the python script when you fit to each band extrema in turn. I have named this '**EIGEN_NUM**' in the script below, but note that the '-1' needs to be left as it is. Also make sure to put in the correct band filename 'band100#.out' for the k-path you wish to fit to.
 
 ## Step 1
-The first step is just to get a good guess for the value of '**FIT_PARAM**', and to determine a suitable number for 'dimfit' so that the fitting range is within 0.01 bohr-1. So just use a guess for **FIT_PARAM** and increase dimfit from 3 until the `k-point distance of fitting points` range written to the terminal is just under +/- 0.01.
+The first step is just to get a good guess for the value of '**FIT_PARAM**', and to determine a suitable number for 'dimfit' so that the fitting range is within 0.01 bohr-1. So just use a guess for **FIT_PARAM** and increase dimfit from 3 until the `k-point distance of fitting points` range written to the terminal is just under +/- 0.01. Note that **FIT_PARAM** is set twice in the script.
 
 ## Step 2
 This step obtains the fit for m* using the settings obtained from the first step. It is always worth looking at 'fitting_check.png' to ensure you got a sensible fit to the band extrema data. If not... see below for guidance of fitting to non-parabolic bands! Below is an example of a good (left) and bad (right) fitting_check.png. Note that you may need to shift the plotting range for the fitting check, this is at the bottom of the script.
@@ -48,13 +48,13 @@ c = np.array([0.          ,0.         , 1.01948456   ])/bohr
              
              
 #parameters for fitting procedure 
-BN = **EIGEN_NUM** - 1    #band need to calculated e.g. the band number you want to calculate effective mass
+BN = EIGEN_NUM - 1    #band need to calculated e.g. the band number you want to calculate effective mass
                 #e.g: I want to calculate the first valence band, which is 738 band in FHI-AIMS, I set BN= 738-1
-ymax = **FIT_PARAM**  #0.48403 # ymax: the maximum of minimum of that band in the direction you want to fit.
+ymax = FIT_PARAM  #0.48403 # ymax: the maximum of minimum of that band in the direction you want to fit.
 dimfit = 3 # number of points to fit : 3 is good enough, 
 #ymax2 =  -1.10295  #0.64169
 def func(x,a):       # function used to fit
-    return  **FIT_PARAM** +a*x**2    # I manually changes the maximum values here, you can set an arguments here
+    return  FIT_PARAM +a*x**2    # I manually changes the maximum values here, you can set an arguments here
 
 def func2(x,a,b,c):
     return  a + b*(x+c)**2     # for the extrema not in the specialy k -point, should using these one to do the fitting
