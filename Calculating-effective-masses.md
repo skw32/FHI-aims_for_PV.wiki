@@ -17,7 +17,7 @@ The first step is just to get a good guess for the value of '**FIT_PARAM**', and
 ## Step 2
 This step obtains the fit for m* using the settings obtained from the first step. It is always worth looking at 'fitting_check.png' to ensure you got a sensible fit to the band extrema data. If not... see below for guidance of fitting to non-parabolic bands! Below is an example of a good (left) and bad (right) fitting_check.png. Note that you may need to shift the plotting range for the fitting check, this is at the bottom of the script.
 
-<img src="https://user-images.githubusercontent.com/8959058/30666647-43107c96-9e12-11e7-9992-84f355fb6e4c.png">
+<img src="https://user-images.githubusercontent.com/8959058/30667410-adf300e0-9e14-11e7-88bc-ac5e7faf9881.png">
 
 ```python
 # -*- coding: utf-8 -*-
@@ -280,7 +280,9 @@ plt.savefig('fitting-check',dpi=600) #
 
 
 # For non-parabolic bands
-When the standard fitting script is unable to find a good fit, use the script below. This uses an alternative 'func2' fit where we do not input a guess for **FIT_PARAM**, we instead let the function find this. Note that when using this script the number for the VBM or CBM state (BN in the script) must be set twice. This first instance is either the VBM or CBM state number, the second instance is either this number minus 1 (for the VBM) or plus one (for the CBM).
+When the standard fitting script is unable to find a good fit, use the script below. This uses an alternative 'func2' fit where we do not input a guess for **FIT_PARAM**, we instead let the function find this. Note that when using this script the number for the VBM or CBM state (BN in the script) must be set twice. This first instance is either the VBM or CBM state number, the second instance is either this number minus 1 (for the VBM) or plus one (for the CBM). An example of a correct fit using this second method is shown below.
+
+<img src="https://user-images.githubusercontent.com/8959058/30667413-b1c18df4-9e14-11e7-9a25-704c5a24e952.png">
 
 ```python
 # -*- coding: utf-8 -*-
