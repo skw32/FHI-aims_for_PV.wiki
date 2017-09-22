@@ -5,7 +5,7 @@ Tong Zhu, William P. Huhn, Garrett C. Wessler, Donghyeop Shin, Bayrammurad Sapar
 >DOI: 10.1021/acs.chemmater.7b02638
 
 # Obtaining outputs for m* fits
-**Note:** The K-path in the reciprocal space for band structure calculations can be obtained from <a href="http://materials.duke.edu/awrapper.html">Aflow-online</a>
+**Note:** The K-path in the reciprocal space for band structure calculations can be obtained from <a href="http://materials.duke.edu/awrapper.html">Aflow-online</a>.
 
 Once a band structure has been calculated, additional band structures need to be calculated with a denser kgrid over the region close to the band extrema within 0.1 bohr-1. This is a little easier if your band extrema are at high symmetry points, but if not a little guesswork/ trial and error may need to calculate a denser band structure just in the correct region along the k-path. An example of selecting k-paths for m* calculations is given below.
 <img src="https://user-images.githubusercontent.com/8959058/30667210-0788575a-9e14-11e7-8eb2-bf3bdf02b93e.png">
