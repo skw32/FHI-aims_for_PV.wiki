@@ -1,4 +1,6 @@
-This page contains a guide to using scripts written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> (with some minor edits) for plotting band structures using outputs from FHI-aims calculations. To generate the output, check the relevant section of the FHI-aims manual for calculating band structures. **Note:** The K-path in the reciprocal space for band structure calculations can be obtained from <a href="http://materials.duke.edu/awrapper.html">Aflow-online</a>.
+This page contains a guide to using scripts written by <a href="https://scholar.google.com/citations?user=_VfBnZEAAAAJ&hl=en">Will Huhn</a> (with some minor edits) for plotting band structures using outputs from FHI-aims calculations. To generate the output, check the relevant section of the FHI-aims manual for calculating band structures. 
+
+**Note:** The K-path in the reciprocal space for band structure calculations can be obtained from <a href="http://materials.duke.edu/awrapper.html">Aflow-online</a>.
 
 The original scripts can also be found in the utilities folder in the aimsfiles git repository, but for ease, I have also included the current versions here (today being 20.09.17).
 
