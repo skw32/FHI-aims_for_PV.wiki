@@ -1,0 +1,5 @@
+# Under construction
+
+This page contains instructions for generating a plot of the electron wavefunction for a specific eigenstate using FHI-aims. An example plot generated using <a href="http://jp-minerals.org/vesta/en/">VESTA</a> and an output from FHI-aims is shown below.
+
+<img src="https://user-images.githubusercontent.com/8959058/30828922-838eb42a-a1fc-11e7-93a6-b35f6e24d2f0.png">
