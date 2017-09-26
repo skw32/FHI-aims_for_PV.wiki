@@ -8,3 +8,8 @@ Methodology of the pylada framework is outlined <a href="https://arxiv.org/abs/1
 * Potential alignment: shift of core states from pDOS plot?
 * Image-charge correction: control.in key word `charge` for ionized defects, key word `DFPT dielectric` + pylada Ewald solver
 * Band-filling correction for shallow defects: from calculated band structure?
+
+>**Aside:** For running geometry relaxations of large structures (like defect supercells!) the following keywords for the FHI-aims control.in file may be useful:<br>
+>KS_method scalapack_fast <br>
+>collect_eigenvectors .false. <br>
+>use_local_index .true. <br>
