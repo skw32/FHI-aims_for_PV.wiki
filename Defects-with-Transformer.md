@@ -4,7 +4,7 @@ The libraries are used the identify all symmetry-inequivalent point defects of a
 
 **Currently, this setup may only be used to set up supercells for vacancies and antisites (i.e. just not interstitials currently).**
 
->**Aside:** For running geometry relaxations of large structures (like defect supercells!) the following keywords for the FHI-aims control.in file may be useful:
+>**Aside:** For running geometry relaxations of large structures (like defect supercells!) the following keywords for the FHI-aims control.in file may be useful:<br>
 >KS_method scalapack_fast <br>
 >collect_eigenvectors .false. <br>
 >use_local_index .true. <br>
