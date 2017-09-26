@@ -5,9 +5,9 @@ The libraries are used the identify all symmetry-inequivalent point defects of a
 **Currently, this setup may only be used to set up supercells for vacancies and antisites (i.e. just not interstitials currently).**
 
 >**Aside:** For running geometry relaxations of large structures (like defect supercells!) the following keywords for the FHI-aims control.in file may be useful:
->KS_method scalapack_fast
->collect_eigenvectors .false.
->use_local_index .true.
+>KS_method scalapack_fast <br>
+>collect_eigenvectors .false. <br>
+>use_local_index .true. <br>
 
 # Getting Started
 To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) and then use the python script described in the next section. To see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
