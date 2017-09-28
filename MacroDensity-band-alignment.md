@@ -26,7 +26,7 @@ max_radius should not be larger than smallest lattice vector for pbc and radial 
 Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 
 # Plot the potential across a slab from cube files
-To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your cube file, the finite dimension of your slab as lattice_vector and whatever you'd like your output plot to be called.
+To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your cube file, the finite dimension of your slab as lattice_vector and whatever you'd like your output to be called. You will also be prompted to input the direction you want to plot the potential across, this is the finite dimension of your slab.
 
 ### PlanarAverage.py:
 ```python
@@ -70,6 +70,9 @@ plt.show()
 np.savetxt(output_file,planar)
 ##------------------------------------------------------------------
 ```
+This should generate a plot something like:
+<img src="https://user-images.githubusercontent.com/8959058/30993694-653d144e-a46d-11e7-8c21-f4dd2b49fff9.png">
+
 
 # Calculating IPs
 IP = D_s - epsilon_{VBM}
