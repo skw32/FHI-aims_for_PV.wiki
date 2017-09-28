@@ -28,24 +28,26 @@ Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 # Plot the potential across a slab from cube files
 To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your cube file, the finite dimension of your slab as lattice_vector and whatever you'd like your output plot to be called.
 
+### PlanarAverage.py:
 ```python
-
 import macrodensity as md
 import math
 import numpy as np
 import matplotlib.pyplot as plt
 import ase.io.cube
+from ase.io.cube import read_cube_data
 
 ### USER INPUTS ##################################################
-input_file = 'potential_esp_i.cube'
-lattice_vector = 4.75
+input_file = 'hatree_potential.cube'
+lattice_vector = 44.5560007098000028
 output_file = 'planar.dat'
 # No need to alter anything after here
 #------------------------------------------------------------------
 # Get the potential
 # This section should not be altered
 #------------------------------------------------------------------
-potential, atoms = ase.io.cube.read_cube(input_file,read_data=True)
+#potential, atoms = ase.io.cube.read_cube(input_file,read_data=True)
+potential, atoms = read_cube_data(input_file)
 vector_a = np.linalg.norm(atoms.cell[1])
 vector_b = np.linalg.norm(atoms.cell[1])
 vector_c = np.linalg.norm(atoms.cell[2])
