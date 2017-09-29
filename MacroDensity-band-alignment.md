@@ -28,6 +28,7 @@ Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 # Plot the potential across a slab from cube files
 To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your input cube file, and the repeating unit in the direction of the finite dimension of your slab as `lattice_vector` and whatever you'd like your output to be called. You can obtain the value for lattice_vector by measuring bond lengths in your slab using <a href="http://jp-minerals.org/vesta/en/">VESTA</a>. An example of this is shown below.
 <img src="https://user-images.githubusercontent.com/8959058/31026713-ac6a696a-a504-11e7-904b-c6459c635513.png">
+S-S bond length = 3.61625 Angstroms, direction of slab (input when prompted by script below) is z for this example.
 
 You will also be prompted to input the direction you want to plot the potential across, this is the finite dimension of your slab.
 
@@ -42,7 +43,7 @@ from ase.io.cube import read_cube_data
 
 ### USER INPUTS ##################################################
 input_file = 'hatree_potential.cube'
-lattice_vector = 44.5560007098000028
+lattice_vector = 3.61625
 output_file = 'planar.dat'
 # No need to alter anything after here
 #------------------------------------------------------------------
@@ -74,7 +75,7 @@ np.savetxt(output_file,planar)
 ##------------------------------------------------------------------
 ```
 This should generate a plot something like:
-<img src="https://user-images.githubusercontent.com/8959058/30993694-653d144e-a46d-11e7-8c21-f4dd2b49fff9.png">
+<img src="https://user-images.githubusercontent.com/8959058/31027185-8ee12544-a506-11e7-9df5-38dbe43d9467.png">
 
 
 # Calculating IPs
