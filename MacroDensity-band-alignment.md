@@ -28,7 +28,7 @@ Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 # Plot the potential across a slab from cube files
 To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your input cube file, and the repeating unit in the direction of the finite dimension of your slab as `lattice_vector` and whatever you'd like your output to be called. You can obtain the value for lattice_vector by measuring bond lengths in your slab using <a href="http://jp-minerals.org/vesta/en/">VESTA</a>. An example of this is shown below.
 <img src="https://user-images.githubusercontent.com/8959058/31026713-ac6a696a-a504-11e7-904b-c6459c635513.png">
-S-S bond length = 3.61625 Angstroms, direction of slab (input when prompted by script below) is z for this example (which is the c-axis shown in vesta).
+S-S bond length = 3.61625 Angstroms, direction of slab (input when prompted by script below) is z for this example (which is the c-axis shown in vesta). It may be necessary to tune the value set for `lattice_vector` until a flat macroscopic average of the slab potential (orange line in plot below) is obtained.
 
 You will also be prompted to input the direction you want to plot the potential across, this is the finite dimension of your slab.
 
