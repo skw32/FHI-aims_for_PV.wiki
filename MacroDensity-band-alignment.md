@@ -20,6 +20,10 @@ First, you need to output the electrostatic potential of your slab from FHI-aims
 
 ...considerations for grid when there is a vacuum + default always off by half lattice units w.r.t geometry output in cube file??
 
+May need to set grid due to vacuum gap
+cube origin (coordinate)
+cube edge (number of steps, vector of edge)
+
 ## Notes from FHI-aims manual:
 max_radius should not be larger than smallest lattice vector for pbc and radial grid
 
