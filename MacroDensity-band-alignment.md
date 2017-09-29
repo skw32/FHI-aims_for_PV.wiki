@@ -16,9 +16,9 @@ Image taken from doi: 10.1039/c5mh00160a
 ***
 
 # Cube files from FHI-aims
-First, you need to output the electrostatic potential of your slab from FHI-aims in the format of a cube file: `output cube hartree_potential`.
+First, you need to output the electrostatic potential of your slab from FHI-aims in the format of a cube file: `output cube hartree_potential`. You can also use `cube filename whatever-you-want-to-call-it.cube` to name your outputted cube file.
 
-...considerations for grid when there is a vacuum + default always off by half lattice units??
+...considerations for grid when there is a vacuum + default always off by half lattice units w.r.t geometry output in cube file??
 
 ## Notes from FHI-aims manual:
 max_radius should not be larger than smallest lattice vector for pbc and radial grid
@@ -28,7 +28,7 @@ Expect issues because of vacuum gap and cut off radius of 10 Angstroms???
 # Plot the potential across a slab from cube files
 To obtain a plot of the macroscopic average of the electrostatic potential across the slab, add your inputs to the python script below. You need to add the name of your input cube file, and the repeating unit in the direction of the finite dimension of your slab as `lattice_vector` and whatever you'd like your output to be called. You can obtain the value for lattice_vector by measuring bond lengths in your slab using <a href="http://jp-minerals.org/vesta/en/">VESTA</a>. An example of this is shown below.
 <img src="https://user-images.githubusercontent.com/8959058/31026713-ac6a696a-a504-11e7-904b-c6459c635513.png">
-S-S bond length = 3.61625 Angstroms, direction of slab (input when prompted by script below) is z for this example.
+S-S bond length = 3.61625 Angstroms, direction of slab (input when prompted by script below) is z for this example (which is the c-axis shown in vesta).
 
 You will also be prompted to input the direction you want to plot the potential across, this is the finite dimension of your slab.
 
