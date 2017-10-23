@@ -20,8 +20,7 @@ Methodology of the pylada framework is outlined <a href="https://arxiv.org/abs/1
 * Obtain epsilon_dielectric using keyword `DFPT dielectric` (again check the FHI-aims manual)
 * In the current version of FHI-aims (current date 23.10.17), the source code can be edited (as outlined below) to speed up calculations for `DFPT dielectric`, if this is the only parameter you wish to calculate. This will later be a flag option in the code. With thanks to Nathaniel Raimbault for advice here.
 
-> DFPT_dielectric/cpscf_solver_dielectric.f90, and look for the following 
-lines:
-> logical, parameter :: calculate_Born_effective_charges = .false.
-> logical, parameter :: test_Born_effective_charges_by_print_force = .false.
-> logical, parameter :: test_Born_effective_charges_at_every_coord = .false.
+> DFPT_dielectric/cpscf_solver_dielectric.f90, and look for the following lines:<br>
+> logical, parameter :: calculate_Born_effective_charges = .false.<br>
+> logical, parameter :: test_Born_effective_charges_by_print_force = .false.<br>
+> logical, parameter :: test_Born_effective_charges_at_every_coord = .false.<br>
