@@ -41,10 +41,10 @@ The output will check the space group against the number you enter as a command 
 from optparse import OptionParser
 
 # Routines from Transformer
-from Transformer.IO import ReadAIMSGeometryFile;
-from Transformer.IO import ReadPOSCARFile;
-from Transformer.ConvenienceFunctions.BatchIO import ExportResultSet;
-from Transformer.ConvenienceFunctions.Substitutions import AtomicSubstitutions;
+from Transformer.IO.AIMS import ReadAIMSGeometryFile;
+from Transformer.IO.VASP import ReadPOSCARFile;
+from Transformer.Framework.BatchIO import ExportResultSet;
+from Transformer.Framework.Core import AtomicSubstitutions;
 from Transformer.Constants import AtomicNumberToSymbol;
 
 # ----------------------------------------------------------------------------------------------------------
@@ -149,10 +149,10 @@ This would firstly generate a 2x2x2 supercell of the input file and then all sym
 from optparse import OptionParser
 
 # Routines from Transformer
-from Transformer.IO import ReadAIMSGeometryFile;
-from Transformer.IO import ReadPOSCARFile;
-from Transformer.ConvenienceFunctions.BatchIO import ExportResultSet;
-from Transformer.ConvenienceFunctions.Substitutions import AtomicSubstitutions;
+from Transformer.IO.AIMS import ReadAIMSGeometryFile;
+from Transformer.IO.VASP import ReadPOSCARFile;
+from Transformer.Framework.BatchIO import ExportResultSet;
+from Transformer.Framework.Core import AtomicSubstitutions;
 from Transformer.Constants import AtomicNumberToSymbol;
 
 # ----------------------------------------------------------------------------------------------------------
