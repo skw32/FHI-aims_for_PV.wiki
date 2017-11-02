@@ -10,7 +10,7 @@ The libraries are used the identify all symmetry-inequivalent point defects of a
 >use_local_index .true. <br>
 
 # Getting Started
-To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) and then use the python script described in the next section. To see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
+To use this setup, you just need to install the Transformer libraries, as explained [here](https://github.com/JMSkelton/Transformer) (NumPy and spglib libraries are also needed) and then use the python script described in the next section. To see a progress bar during calculations install the tqdm module using `sudo pip install tqdm`. Also, make sure you have the most up to date version of numpy, if not, use `sudo pip install --upgrade numpy`.
 
 Note that you may also get an error message if you don't have an icc compiler, but this isn't necessary for Transformer. Any uses of Cython (C) extensions can fall back on NumPy routines, the former is more important for speed up very large systems and larger numbers of defects than point defects.
 
