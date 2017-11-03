@@ -1,3 +1,8 @@
+*UPDATE:* Consider adding 3rd step to distort structure slightly around defect to prevent defect structure being constrained to higher-symmetry than true ground state??
+
+***
+
+
 This is a guide for generating geometry files for point defect calculations using the supercell method. This guide involves using a python script for a defect supercell generation workflow that makes use of [Transformer](https://github.com/JMSkelton/Transformer) libraries written by J. M. Skelton.
 
 The libraries are used the identify all symmetry-inequivalent point defects of a particular type within a supercell. For example, in Cu2ZnSnS4 (CZTS) there are two crystallographically distinct Cu sites within the primitive unit cell. Therefore, an antisite on a Cu site would have two unique locations where you could replace a Cu ion. 
