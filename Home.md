@@ -6,10 +6,10 @@ This page contains a collection of tools (with instructions) to use with outputs
 
 ## Toolkit
 1. [Converting between geometry input files for VASP and FHI-aims](Converting-geometry-files)
-2. [Setting up supercells for defect calculations](Defects-with-Transformer)
-3. [Finite size corrections to defect supercells](Defect-finite-size-corrections)
-4. [Band edge alignment for interfaces](MacroDensity-band-alignment)
-5. [Plotting the DOS and pDOS](Plotting-DOS-and-pDOS-of-a-semiconductor)
-6. [Plotting, aligning and comparing band structures](Plotting,-aligning-and-comparing-band-structures)
-7. [Calculating charge carrier effective masses](Calculating-effective-masses)
-8. [Plotting the electron wavefunction for specific eigenstates](Plotting-the-electron-wavefunction-for-specific-eigenstates)
+2. [Plotting the DOS and pDOS](Plotting-DOS-and-pDOS-of-a-semiconductor)
+3. [Plotting, aligning and comparing band structures](Plotting,-aligning-and-comparing-band-structures)
+4. [Calculating charge carrier effective masses](Calculating-effective-masses)
+5. [Plotting the electron wavefunction for specific eigenstates](Plotting-the-electron-wavefunction-for-specific-eigenstates)
+6. [Defect calculations workflow](Defect-calculations-workflow)
+7. [Generating defect supercells](Generating-defect-supercells-with-Transformer)
+8. [Band edge alignment for interfaces](Band-edge-alignment)
