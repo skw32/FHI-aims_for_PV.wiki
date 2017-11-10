@@ -32,7 +32,6 @@ Charge of defect in dielectric continuum. Use calculated dielectric constant and
 * `epsilon = epsilon_electronic + epsilon_ionic`
 * Obtain epsilon_electronic using keyword `compute_dielectric` to calculate this using the RPA (check the FHI-aims manual)
 * Obtain epsilon_dielectric using keyword `DFPT dielectric` (again check the FHI-aims manual)
-* In the current version of FHI-aims (current date 23.10.17), the source code can be edited (as outlined below) to speed up calculations for `DFPT dielectric`, if this is the only parameter you wish to calculate. This will later be a flag option in the code. With thanks to Nathaniel Raimbault for advice here.
 
 
 ## Potential alignment
