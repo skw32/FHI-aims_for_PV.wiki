@@ -8,6 +8,11 @@
 
 3. Optimise the geometry of this perfect supercell, with the volume fixed. For this omit this keyword from your control.in: `relax_unit_cell full`, but still use this keyword: `relax_geometry bfgs 5.e-3`. Note that as you increase the size of your system when constructing a supercell, your kgrid density scales inversely. For example, if you used a 4x4x4 kgrid for the unit cell, for a 2x2x2 supercell of this unit cell you can expect the same convergence for a 2x2x2 kgrid. Depending on the size of your system it may only be possible to perform the geometry relaxation at the gamma point (1x1x1 kgrid), but then you will want to perform a single calculation with a denser kgrid. For this, you also comment out the keyword `# relax_geometry bfgs 5.e-3`, and perform a single calculation using your optimised geometry.
 
+>**Aside:** For running geometry relaxations of large structures (like defect supercells!) the following keywords for the FHI-aims control.in file may be useful (with thanks to Aron Walsh for advice here):<br>
+>KS_method scalapack_fast <br>
+>collect_eigenvectors .false. <br>
+>use_local_index .true. <br>
+
 4. Generate defects using your optimised perfect supercell using Transformer, as outlined <a href="https://github.com/skw32/FHI-aims_for_PV/wiki/Generating-defect-supercells-with-Transformer">here</a>.
 
 5. Optimise the geometry of your defective supercells. First optimise with 'light' species defaults, then with 'tight' species defaults? Again this may have to first be done at the gamma point.
