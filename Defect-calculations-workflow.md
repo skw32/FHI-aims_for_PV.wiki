@@ -2,7 +2,7 @@
 
 # Geometry relaxation procedure
 
-1. Relax the volume of your unit cell using the same functional and species defaults (e.g. 'tight') as you intend to use for your defect supercell. Add the following keywords to your control.in `relax_geometry bfgs 5.e-3` and `relax_unit_cell full`, but do also refer to the FHI-aims manual under `Tag: relax_geometry`. Ensure that you use calculation settings (species defaults and kgrid density) for converged total energies.
+1. Relax the volume of your unit cell using the same functional and species defaults (e.g. 'tight') as you intend to use for your defect supercell. Add the following keywords to your control.in `relax_geometry bfgs 5.e-3` and `relax_unit_cell full`, but do also refer to the FHI-aims manual under 'Tag: relax_geometry'. Ensure that you use calculation settings (species defaults and kgrid density) for converged total energies.
 
 2. Construct a supercell from this unit cell. This can be performed using Transformer (see script below) or <a href="https://wiki.fysik.dtu.dk/ase/tutorials/defects/defects.html">ase libraries</a>. Aim for the largest and most isotropic (most similar size for all three lattice vectors) supercell that is computationally feasible.
 
