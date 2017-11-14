@@ -6,7 +6,6 @@
 
 2. Construct a supercell from this unit cell. This can be performed using Transformer (see script below, example usage would be: `python Transformer_supercell.py -i geometry.in -f aims -x 2 -y 2 -z 2`, which takes 'geometry.in' as the input file, the format being for FHI-aims and here you produce a 2x2x2 simple cubic supercell of this input structure) or <a href="https://wiki.fysik.dtu.dk/ase/tutorials/defects/defects.html">ase libraries</a>. Aim for the largest and most isotropic (most similar size for all three lattice vectors) supercell that is computationally feasible.
 
-** Currently testing script **
 ```python
 # For command line arguments
 from optparse import OptionParser
@@ -14,8 +13,8 @@ from optparse import OptionParser
 # Routines from Transformer
 from Transformer.IO.AIMS import ReadAIMSGeometryFile;
 from Transformer.IO.VASP import ReadPOSCARFile;
-from Transformer.Framework.BatchIO import ExportResultSet;
-from Transformer.Framework.Core import AtomicSubstitutions;
+from Transformer.IO.AIMS import WriteAIMSGeometryFile;
+from Transformer.IO.VASP import WritePOSCARFile;
 from Transformer.Constants import AtomicNumberToSymbol;
 
 parser = OptionParser()
@@ -50,10 +49,9 @@ else:
 
 supercell = structure.GetSupercell((xdim, ydim, zdim));
 if (geom_format == "aims"):
-  supercell_file = "supercell_geometry.in";
+  supercell_file = WriteAIMSGeometryFile(supercell, "supercell_geometry.in", None);
 else:
-  supercell_file = "supercell_POSCAR";
-WriteStructure(supercell, supercell_file, fileFormat = geom_format, atomicSymbolLookupTable = None);
+  supercell_file = WritePOSCARFile(supercell, "supercell_POSCAR", None);
 
 ```
 
