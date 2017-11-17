@@ -46,6 +46,10 @@ else:
   out_geom_file = WriteAIMSGeometryFile(structure, output_name, None);
 ```
 
+
+***
+
+
 ## Using ase
 For this short script, you need to install the [ase](https://wiki.fysik.dtu.dk/ase/install.html) libraries. The script uses command line arguments, examples below convert between vasp and FHI-aims geometry files. Note that you need only specify the format for your input file, the script will automatically assume the other for the output. i.e if you input a geometry file for FHI-aims it will assume you want to write a POSCAR.
 
