@@ -4,8 +4,9 @@ This page contains a very basic python script to allow for quick and easy conver
 This python script uses [Transformer](https://github.com/JMSkelton/Transformer) libraries written by J. M. Skelton. An example use would be:
 
 ### FHI-aims to vasp
-`python3 Transformer_convert_geom.py -i geometry.in.next_step -f aims -o POSCAR_Transformer`
+`python3 Transformer_convert_geom.py -i geometry.in -f aims -o POSCAR`
 
+### Transformer_convert_geom.py
 ```python
 # For command line arguments
 from optparse import OptionParser
