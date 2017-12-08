@@ -1,3 +1,7 @@
+**Under construction:** ipython notebook for defect calculation setup
+
+***
+
 **UPDATE:** Consider adding 3rd step to distort structure slightly around defect site to prevent defect structure being constrained to higher-symmetry than true ground state?? - ase 'rattle'?
 
 ***
