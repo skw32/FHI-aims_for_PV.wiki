@@ -1,6 +1,8 @@
 This page contains a very basic python script to allow for quick and easy conversion between geometry input files for FHI-aims or VASP software packages. Something I have not yet used, but I believe would be a more powerful tool than my script, is <a href="http://openbabel.org/wiki/Main_Page">Open Babel</a>.
 
 ## Using Transformer
+**Bug?:** Seems to have issues when coordinates are not in Cartesians? (i.e for fractional)
+
 This python script uses [Transformer](https://github.com/JMSkelton/Transformer) libraries written by J. M. Skelton. An example use would be:
 
 ### FHI-aims to vasp
