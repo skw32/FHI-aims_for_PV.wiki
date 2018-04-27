@@ -1,4 +1,4 @@
-**Under construction:** ipython notebook for defect calculation setup
+**Under construction:** ipython notebook for defect calculation setup (See: https://github.com/skw32/FHI-aims_for_PV/tree/master/defects_workflow)
 
 ***
 
