@@ -16,6 +16,9 @@ Image taken from doi: 10.1039/c5mh00160a
 ***
 
 # Cube files from FHI-aims
+
+**Update**: Using new aims keyword to output es_pot_on_even_spaced_grid will be better for this analysis. Currently under development (18.06.18).
+
 First, you need to output the electrostatic potential of your slab from FHI-aims in the format of a cube file: `output cube hartree_potential`. You can also use `cube filename whatever-you-want-to-call-it.cube` to name your outputted cube file.
 
 ...considerations for grid when there is a vacuum + default always off by half lattice units w.r.t geometry output in cube file??
