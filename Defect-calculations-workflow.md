@@ -1,3 +1,5 @@
+### **Under Construction**
+
 Update old workflow
 
 Link to Transformer and supercell setup notebook
@@ -24,6 +26,8 @@ Optimise the geometry of your defective supercells. First optimise with 'light' 
 >collect_eigenvectors .false. <br>
 >use_local_index .true. <br>
 
+**+ See Tong's docs and add keywords needed for charged defect corrections**
+
 # 4. Compute defect formation energies
 
 ## 4a. Compute phase diagram to obtain chemical potential range for phase stability
@@ -31,7 +35,7 @@ Optimise the geometry of your defective supercells. First optimise with 'light' 
 ## 4b. Neutral defects
 Add eqn. for charge neutral defects 
 
-## 4c. Calculate electronic and electronic dielectric constant
+## 4c. Calculate electronic and ionic dielectric constant
 Needed for corrections to charged defects
 
 ## 4d. Charged defects
