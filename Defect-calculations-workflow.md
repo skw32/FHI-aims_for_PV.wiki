@@ -1,8 +1,8 @@
 ### **Under Construction**
 
-Update old workflow
+To-do:
 
-Link to Transformer and supercell setup notebook
+Update description in defect relaxtions (inc. key words for charge corrections)
 
 Link to docs for calculating defect formation energies
 
@@ -13,7 +13,7 @@ Link to CoFFEE and charged defect corrections notebook
 Relax the volume of your unit cell using the same functional and species defaults (e.g. 'tight') as you intend to use for your defect supercell. Add the following keywords to your control.in `relax_geometry bfgs 5.e-3` and `relax_unit_cell full`, but do also refer to the FHI-aims manual under 'Tag: relax_geometry'. Ensure that you use calculation settings (species defaults and kgrid density) for converged total energies.
 
 # 2. Defect supercell construction
-Use the relaxed unit cell from step 1 and [Transformer](https://github.com/JMSkelton/Transformer) libraries to generate the largest, most isotropic supercell you can from your unit cell. First install the Transformer library and then generate the perfect supercell (this is your reference that will later be used to compute defect formation energies). Transformer can then be used to generate all symmetry inequivalent antisites and vacancies. An ipython notebook workflow to do this is shown [here](https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/defects_workflow_test.ipynb) and can be downloaded by putting the following into a terminal 
+Use the relaxed unit cell from step 1 and [Transformer](https://github.com/JMSkelton/Transformer) libraries to generate the largest, most isotropic supercell you can from your unit cell. First install the Transformer library and then generate the perfect supercell (this is your reference that will later be used to compute defect formation energies). Transformer can then be used to generate all symmetry inequivalent antisites and vacancies. An ipython notebook workflow to do this is shown [here](https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/defects_workflow_test.ipynb) and can be downloaded by putting the following into a terminal:
 
 `curl -O https://raw.githubusercontent.com/skw32/FHI-aims_for_PV/master/defects_workflow/defects_workflow_test.ipynb` 
 
