@@ -11,5 +11,4 @@ This page contains a collection of tools (with instructions) to use with outputs
 4. [Calculating charge carrier effective masses](Calculating-effective-masses)
 5. [Plotting the electron wavefunction for specific eigenstates](Plotting-the-electron-wavefunction-for-specific-eigenstates)
 6. [Defect calculations workflow](Defect-calculations-workflow)
-7. [Generating defect supercells](Generating-defect-supercells-with-Transformer)
 8. [Band edge alignment for interfaces](Band-edge-alignment)
