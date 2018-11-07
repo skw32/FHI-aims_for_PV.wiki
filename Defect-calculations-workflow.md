@@ -36,12 +36,12 @@ The equations to compute the formation energies of charged an neutral defects ar
 ## 4a. Compute phase diagram:
 ### To obtain chemical potential range for phase stability
 
-## 4b. Neutral defects
+## 4b. Neutral defects, dH_q=0
 Add eqn. for charge neutral defects
 
 ## 4c. Calculate electronic and ionic dielectric constant:
 ### For corrections to charged supercells
 Needed for corrections to charged defects
 
-## 4d. Charged defects
+## 4d. Charged defects, dH_q
 Link to CoFFEE and add download link for ipython notebook for CoFFEE icc (inc. automated setup of 'in' file?) and Tong's pa script
