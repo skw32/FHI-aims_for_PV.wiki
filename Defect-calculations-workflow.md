@@ -1,10 +1,6 @@
-### **Under Construction**
+### **Under Construction, To-do:**
 
-To-do:
-
-Update description in defect relaxtions (inc. key words for charge corrections)
-
-Link to docs for calculating defect formation energies
+Link to docs/ papers for calculating defect formation energies (but just give eqns here)
 
 Link to CoFFEE and charged defect corrections notebook
 
@@ -22,22 +18,25 @@ Use the relaxed unit cell from step 1 and [Transformer](https://github.com/JMSke
 Note that the syntax of the functions in the Transformer library may have been updated since the above workflow was written. Unfortunately the above workflow doesn't currently include setting up interstitials. This will have to be done manually from visual inspection to find unique pores in the crystal structure or by using external tools if any are now available.
 
 # 3. Relaxation of supercell geometries
-Optimise the geometry of your defective supercells. First optimise with 'light' species defaults, then with 'tight' species defaults? Again this may have to first be done at the gamma point.
-3. Optimise the geometry of this perfect supercell, with the volume fixed. For this omit this keyword from your control.in: `relax_unit_cell full`, but still use this keyword: `relax_geometry bfgs 5.e-3`. Note that as you increase the size of your system when constructing a supercell, your kgrid density scales inversely. For example, if you used a 4x4x4 kgrid for the unit cell, for a 2x2x2 supercell of this unit cell you can expect the same convergence for a 2x2x2 kgrid. Depending on the size of your system it may only be possible to perform the geometry relaxation at the gamma point (1x1x1 kgrid), but then you will want to perform a single calculation with a denser kgrid. For this, you also comment out the keyword `# relax_geometry bfgs 5.e-3`, and perform a single calculation using your optimised geometry.
+Using the geometry files outputted from Transformer, optimise the geometry of the perfect supercell and all defect supercells in all possible charge states **with the volume fixed**. For this omit this keyword from your control.in: `relax_unit_cell full`, but still use this keyword: `relax_geometry bfgs 5.e-3`. It is often a good idea to 'pre-relax' with light species defaults and to then use the final relaxed structure from light settings to relax again with tight species defaults. The intention here is to reduce the total number of geometry steps needed when running with the tight settings as these are more computationally demanding.
+
+Note that as you increase the size of your system when constructing a supercell, your kgrid density scales inversely. For example, if you used a 4x4x4 kgrid for the unit cell, for a 2x2x2 supercell of this unit cell you can expect the same convergence for a 2x2x2 kgrid. Depending on the size of your system it may only be possible to perform the geometry relaxation at the gamma point (1x1x1 kgrid), but then you will want to perform a single calculation with a denser kgrid. For this, you also comment out the keyword `# relax_geometry bfgs 5.e-3`, and perform a single calculation using your optimised geometry.
+
+For the final one-shots on your relaxed structure, you will also want to include the following keywords to generate outputs that can be used later for performing corrections to charged supercells:
+`output on-site esp` and `output realspace esp 100 100 100`.
 
 >**Aside:** For running geometry relaxations of large structures (like defect supercells!) the following keywords for the FHI-aims control.in file may be useful (with thanks to Aron Walsh for advice here):<br>
 >KS_method scalapack_fast <br>
 >collect_eigenvectors .false. <br>
 >use_local_index .true. <br>
 
-**+ See Tong's docs and add keywords needed for charged defect corrections**
-
 # 4. Compute defect formation energies
+The equations to compute the formation energies of charged an neutral defects are shown in 4b and 4d. However, additional terms are needed to compute these values. Instructions for how these can be calculated are given in 4a and 4c.
 
 ## 4a. Compute phase diagram to obtain chemical potential range for phase stability
 
 ## 4b. Neutral defects
-Add eqn. for charge neutral defects 
+Add eqn. for charge neutral defects
 
 ## 4c. Calculate electronic and ionic dielectric constant
 Needed for corrections to charged defects
