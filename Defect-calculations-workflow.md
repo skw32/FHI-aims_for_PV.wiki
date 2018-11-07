@@ -39,7 +39,7 @@ The equations to compute the formation energies of charged an neutral defects ar
 ## 4b. Neutral defects, dH_q=0
 Add eqn. for charge neutral defects
 
-## 4c. Calculate electronic and ionic dielectric constant:
+## 4c. Calculate electronic and ionic dielectric constants:
 ### For corrections to charged supercells
 Needed for corrections to charged defects
 
