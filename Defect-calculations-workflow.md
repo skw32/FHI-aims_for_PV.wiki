@@ -46,7 +46,7 @@ Add eqn. for charge neutral defects
 Needed for corrections to charged defects
 
 ## 4d. Charged defects, dH_q
-Link to CoFFEE and add download link for ipython notebook for CoFFEE icc (inc. automated setup of 'in' file?) and Tong's pa script
+Link to (https://www.sciencedirect.com/science/article/pii/S0010465518300158)[CoFFEE] and add download link for ipython notebook for CoFFEE charged defect processing with Tong's pa script.
 
 A workflow to aid in processing a large set of defects is currently under construction and can be found [here](https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/DefectCorrectionsNotebook.ipynb) or downloaded using:
 
