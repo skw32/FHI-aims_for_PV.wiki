@@ -13,7 +13,7 @@ There are a number of different possible ways to construct supercells and to the
 
 Use the relaxed unit cell from step 1 and [Transformer](https://github.com/JMSkelton/Transformer) libraries to generate the largest, most isotropic supercell you can from your unit cell. First install the Transformer library and then generate the perfect supercell (this is your reference that will later be used to compute defect formation energies). Transformer can then be used to generate all symmetry inequivalent antisites and vacancies. An ipython notebook workflow to do this is shown [here](https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/defects_workflow_test.ipynb) and can be downloaded by putting the following into a terminal:
 
-`curl -O https://raw.githubusercontent.com/skw32/FHI-aims_for_PV/master/defects_workflow/defects_workflow_test.ipynb` 
+`curl -O https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/GenerateDefectSupercells/defects_workflow_test.ipynb` 
 
 (if you do not have curl wget may be used similarly)
 
@@ -48,6 +48,6 @@ Needed for corrections to charged defects
 ## 4d. Charged defects, dH_q
 Link to [CoFFEE](https://www.sciencedirect.com/science/article/pii/S0010465518300158) and add download link for ipython notebook for CoFFEE charged defect processing with Tong's pa script.
 
-A workflow to aid in processing a large set of defects is currently under construction and can be found [here](https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/DefectCorrectionsNotebook_test.ipynb) or downloaded using:
+A workflow to aid in processing a large set of defects is currently under construction and can be found [here](https://github.com/skw32/FHI-aims_for_PV/tree/master/defects_workflow/ChargedDefectCorrections/NotebookScripter) or downloaded using:
 
-`curl -O https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/DefectCorrectionsNotebook_test.ipynb`
+`curl -O https://github.com/skw32/FHI-aims_for_PV/blob/master/defects_workflow/ChargedDefectCorrections/NotebookScripter/DefectCorrectionsNotebook.ipynb`
