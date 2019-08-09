@@ -1,4 +1,4 @@
-# Introduction
+# Introduction (under construction)
 A brief overview of some components of the workflow for performing defect calculations with the supercell method with periodic DFT with the FHI-aims software package.
 
 # 1. Full relaxation of unit cell geometry
@@ -23,6 +23,8 @@ For the final one-shots on your relaxed structure, you will also want to include
 
 # 4. Compute defect formation energies
 The equations to compute the formation energies of charged an neutral defects are shown in 4b and 4d. However, additional terms are needed to compute these values. Instructions for how these can be calculated are given in 4a and 4c.
+
+**TODO: add keywords for control.in to output potentials for needed for charged defect correction schemes**
 
 ## 4a. Compute phase diagram:
 ### To obtain chemical potential range for phase stability
